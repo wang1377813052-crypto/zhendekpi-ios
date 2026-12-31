@@ -60,7 +60,24 @@ open ZhenDeKPI.xcodeproj
 
 在 Xcode 里选择任意 iPhone / iPad 模拟器直接 Run 即可。真机运行需在 target 的 Signing & Capabilities 里选择自己的 Team，并按需修改 Bundle Identifier（默认 `com.zhendekpi.game`）。
 
-没有 Mac 时的替代方案：租用云 Mac（如 MacinCloud 等）或借一台 Mac 执行上面几步；也可以把工程推到 GitHub，用 Actions 的 `macos-14` runner 执行 `xcodegen generate && xcodebuild -scheme ZhenDeKPI -destination 'generic/platform=iOS Simulator' build` 验证编译。
+没有 Mac 时的替代方案：租用云 Mac（如 MacinCloud 等）；或者直接用下面已经跑通的云端构建。
+
+## 云端构建（已跑通）
+
+没有 Mac 也可以构建：代码托管在 GitHub 仓库 `wang1377813052-crypto/zhendekpi-ios`，并接到了 Bitrise（现有 App 里新增的 workflow：`zhendekpi-unsigned`）。每次构建自动完成：
+
+1. `xcodegen generate` 生成工程
+2. `xcodebuild` 编译 Release 未签名设备包并打成 `ZhenDeKPI-unsigned.ipa`
+3. 编译模拟器 Debug 包，在 iPhone 16 Pro 模拟器里自动跑冒烟测试并截图（开始页 → 进入游戏 → 自动走路到铁柱身边触发奏折 → 批阅结果与 KPI 增减 → 月度考核报告）
+4. 把 IPA、构建日志与截图上传为 Bitrise Artifact
+
+最近一次云端构建的产物保存在本地 `build-out/`（已加入 `.gitignore`）：
+
+- `ZhenDeKPI-unsigned.ipa`：未签名设备包（arm64，iPhone/iPad 通用，iOS 16.0+），自签名后即可安装
+- `sim_1_start.png` ~ `sim_6_walk.png`：模拟器实机截图
+- `build.log`：完整 xcodebuild 日志
+
+> 模拟器冒烟测试用的启动参数（仅 `#if DEBUG` 生效）：`-autostart`、`-autoevent`、`-autopick`、`-autoassess`、`-autowalk`，可让 App 启动后自动切到对应界面。
 
 ## 操作说明
 
