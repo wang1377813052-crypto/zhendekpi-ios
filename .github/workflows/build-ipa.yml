@@ -1,0 +1,54 @@
+name: build-ipa
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 XcodeGen
+        run: brew install xcodegen
+
+      - name: 生成工程
+        run: xcodegen generate
+
+      - name: 构建（不签名）
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project ZhenDeKPI.xcodeproj \
+            -scheme ZhenDeKPI \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO 2>&1 | tee build.log | tail -n 120
+
+      - name: 打包 IPA
+        if: success()
+        run: |
+          set -e
+          mkdir -p build/Payload
+          cp -R build/Build/Products/Release-iphoneos/ZhenDeKPI.app build/Payload/
+          cd build && zip -qry ZhenDeKPI-unsigned.ipa Payload
+          ls -lh ZhenDeKPI-unsigned.ipa
+
+      - name: 上传产物
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZhenDeKPI-ipa
+          path: |
+            build/ZhenDeKPI-unsigned.ipa
+            build.log
+          retention-days: 30
