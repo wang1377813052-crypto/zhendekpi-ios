@@ -102,7 +102,7 @@ struct StartView: View {
                             .fill(Palette.crimson)
                     )
                     .rotationEffect(.degrees(8))
-                    .offset(x: 24, y: -12)
+                    .offset(x: 46, y: -18)
             }
 
             Text("江山要治 · 绩效也要看")

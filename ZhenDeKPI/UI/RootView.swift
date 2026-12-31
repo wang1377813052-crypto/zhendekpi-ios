@@ -24,6 +24,26 @@ struct RootView: View {
                         game?.debugPresentEvent(npcId: "hubu", index: 0)
                     }
                 }
+                if args.contains("-autopick") {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.8) { [weak game] in
+                        if let event = game?.activeEvent, let choice = event.choices.first {
+                            game?.choose(choice)
+                        }
+                    }
+                }
+                if args.contains("-autoassess") {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak game] in
+                        game?.debugPrepareAssessment()
+                    }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.7) { [weak game] in
+                        if let event = game?.activeEvent, let choice = event.choices.first {
+                            game?.choose(choice)
+                        }
+                    }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 3.4) { [weak game] in
+                        game?.continueAfterResult()
+                    }
+                }
             }
             #endif
         }

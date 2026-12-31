@@ -177,7 +177,7 @@ struct GameScreen: View {
 
     private func nearNPCCard(_ npc: NPCDefinition) -> some View {
         HStack(spacing: 10) {
-            Image(npc.faceName)
+            bundleImage(npc.faceName)
                 .interpolation(.none)
                 .resizable()
                 .scaledToFit()

@@ -252,5 +252,21 @@ final class GameState: ObservableObject {
         scene.setInputEnabled(false)
         phase = .event
     }
+
+    /// 仅供云端模拟器冒烟测试使用：把本月进度推到最后一折，用于验证月度考核界面。
+    func debugPrepareAssessment() {
+        guard phase == .playing else { return }
+        day = GameState.termDays - 1
+        stats = KPIStats(treasury: 78, people: 66, prestige: 82, health: 58)
+        guard let npc = EventLibrary.npc("nong"),
+              let event = EventLibrary.eventsByNPC["nong"]?.first else { return }
+        activeEvent = event
+        activeNPC = npc
+        lastResult = nil
+        lastDeltas = []
+        input.moveVector = .zero
+        scene.setInputEnabled(false)
+        phase = .event
+    }
     #endif
 }

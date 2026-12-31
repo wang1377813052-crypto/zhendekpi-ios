@@ -50,7 +50,7 @@ struct EventDialogView: View {
 
     private func header(npc: NPCDefinition, event: CourtEvent) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(npc.faceName)
+            bundleImage(npc.faceName)
                 .interpolation(.none)
                 .resizable()
                 .frame(width: 52, height: 52)

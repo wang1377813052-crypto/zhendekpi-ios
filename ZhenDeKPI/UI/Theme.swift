@@ -1,4 +1,13 @@
 import SwiftUI
+import UIKit
+
+/// 从 App 包内加载散装 PNG（SwiftUI 的 Image("name") 只查资源目录，取不到散装文件）。
+func bundleImage(_ name: String) -> Image {
+    if let ui = UIImage(named: name) {
+        return Image(uiImage: ui)
+    }
+    return Image(systemName: "photo")
+}
 
 // MARK: - 宣纸 / 朱红 / 墨色 配色
 
@@ -97,7 +106,7 @@ struct PixelImage: View {
     var height: CGFloat?
 
     var body: some View {
-        Image(name)
+        bundleImage(name)
             .interpolation(.none)
             .resizable()
             .scaledToFit()
