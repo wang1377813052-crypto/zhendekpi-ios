@@ -31,6 +31,15 @@ struct RootView: View {
                         }
                     }
                 }
+                if args.contains("-autowalk") {
+                    // 从南门出生点向右下走，走到禁军统领铁柱身边应由「靠近触发」自动弹出奏折
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak game] in
+                        game?.input.moveVector = CGVector(dx: 0.72, dy: -0.72)
+                    }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.6) { [weak game] in
+                        game?.input.moveVector = .zero
+                    }
+                }
                 if args.contains("-autoassess") {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak game] in
                         game?.debugPrepareAssessment()
