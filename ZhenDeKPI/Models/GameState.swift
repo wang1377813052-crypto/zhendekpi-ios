@@ -236,4 +236,21 @@ final class GameState: ObservableObject {
         toastWorkItem = item
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.2, execute: item)
     }
+
+    #if DEBUG
+    /// 仅供云端模拟器冒烟测试使用：直接弹出指定奏折，不消耗队列。
+    func debugPresentEvent(npcId: String, index: Int) {
+        guard phase == .playing,
+              let npc = EventLibrary.npc(npcId),
+              let list = EventLibrary.eventsByNPC[npcId],
+              index < list.count else { return }
+        activeEvent = list[index]
+        activeNPC = npc
+        lastResult = nil
+        lastDeltas = []
+        input.moveVector = .zero
+        scene.setInputEnabled(false)
+        phase = .event
+    }
+    #endif
 }

@@ -1,0 +1,973 @@
+Command line invocation:
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/xcodebuild -project ZhenDeKPI.xcodeproj -scheme ZhenDeKPI -sdk iphoneos -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= ARCHS=arm64 ONLY_ACTIVE_ARCH=NO
+
+Build settings from command line:
+    ARCHS = arm64
+    CODE_SIGN_IDENTITY = 
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    ONLY_ACTIVE_ARCH = NO
+    SDKROOT = iphoneos27.2
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
+{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:fa83532b135c6167cedca7372e40fc14aa658bf8, name:My Mac }
+{ platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
+2026-12-31 01:31:28.179 xcodebuild[3906:14394] [MT] IDESchemeActionsInvocationRecord: Device <DVTiPhonePlaceholder: 0xbfe5eb340 (Any iOS Device | undefined_arch)> is missing operatingSystemVersion, operatingSystemVersionWithBuildNumber.
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'ZhenDeKPI' in project 'ZhenDeKPI' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 6892d5fe2a9167e1101287cc254558a2
+Build description path: /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/XCBuildData/6892d5fe2a9167e1101287cc254558a2.xcbuilddata
+CreateBuildDirectory /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules
+    cd /Users/vagrant/git/zhendekpi-src/ZhenDeKPI.xcodeproj
+    builtin-create-build-directory /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/vagrant/git/zhendekpi-src/build/ModuleCache.noindex
+    cd /Users/vagrant/git/zhendekpi-src/ZhenDeKPI.xcodeproj
+    builtin-create-build-directory /Users/vagrant/git/zhendekpi-src/build/ModuleCache.noindex
+
+CreateBuildDirectory /Users/vagrant/git/zhendekpi-src/build/Build/Products
+    cd /Users/vagrant/git/zhendekpi-src/ZhenDeKPI.xcodeproj
+    builtin-create-build-directory /Users/vagrant/git/zhendekpi-src/build/Build/Products
+
+ClangStatCache /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk /Users/vagrant/git/zhendekpi-src/build/SDKStatCaches.noindex/iphoneos27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd18271e441eb74d063cb5aaf375f0818b4.sdkstatcache
+    cd /Users/vagrant/git/zhendekpi-src/ZhenDeKPI.xcodeproj
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -o /Users/vagrant/git/zhendekpi-src/build/SDKStatCaches.noindex/iphoneos27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd18271e441eb74d063cb5aaf375f0818b4.sdkstatcache
+
+CreateBuildDirectory /Users/vagrant/git/zhendekpi-src/build/CompilationCache.noindex
+    cd /Users/vagrant/git/zhendekpi-src/ZhenDeKPI.xcodeproj
+    builtin-create-build-directory /Users/vagrant/git/zhendekpi-src/build/CompilationCache.noindex
+
+CreateBuildDirectory /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex
+    cd /Users/vagrant/git/zhendekpi-src/ZhenDeKPI.xcodeproj
+    builtin-create-build-directory /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos
+    cd /Users/vagrant/git/zhendekpi-src/ZhenDeKPI.xcodeproj
+    builtin-create-build-directory /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos
+
+CreateBuildDirectory /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/vagrant/git/zhendekpi-src/ZhenDeKPI.xcodeproj
+    builtin-create-build-directory /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/PrecompiledHeaders
+    cd /Users/vagrant/git/zhendekpi-src/ZhenDeKPI.xcodeproj
+    builtin-create-build-directory /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/PrecompiledHeaders
+
+WriteAuxiliaryFile /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI-a7947dc183236715d3d177c3cf3ea415-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/vagrant/git/zhendekpi-src/ZhenDeKPI.xcodeproj
+    write-file /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI-a7947dc183236715d3d177c3cf3ea415-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/vagrant/git/zhendekpi-src/ZhenDeKPI.xcodeproj
+    builtin-create-build-directory /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/vagrant/git/zhendekpi-src/ZhenDeKPI.xcodeproj
+    builtin-create-build-directory /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+
+WriteAuxiliaryFile /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI.DependencyStaticMetadataFileList (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    write-file /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI.hmap (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    write-file /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI.hmap
+
+WriteAuxiliaryFile /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI.DependencyMetadataFileList (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    write-file /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-project-headers.hmap (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    write-file /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-project-headers.hmap
+
+WriteAuxiliaryFile /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-own-target-headers.hmap (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    write-file /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-generated-files.hmap (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    write-file /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-generated-files.hmap
+
+WriteAuxiliaryFile /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-all-target-headers.hmap (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    write-file /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-all-non-framework-target-headers.hmap (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    write-file /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI_const_extract_protocols.json (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    write-file /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.SwiftFileList (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    write-file /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.SwiftFileList
+
+WriteAuxiliaryFile /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.SwiftConstValuesFileList (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    write-file /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.LinkFileList (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    write-file /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.LinkFileList
+
+WriteAuxiliaryFile /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI-OutputFileMap.json (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    write-file /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI-OutputFileMap.json
+
+MkDir /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /bin/mkdir -p /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app
+
+MkDir /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_output/unthinned (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /bin/mkdir -p /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_output/unthinned
+
+MkDir /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_output/thinned (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /bin/mkdir -p /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Assets.xcassets (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/actool /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Assets.xcassets --compile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_dependencies --output-partial-info-plist /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --platform iphoneos --bundle-identifier com.zhendekpi.game --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_up_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_up_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_up_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_up_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_up_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_up_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_up_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_up_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_up_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_up_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_up_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_up_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_up_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_up_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_up_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_up_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_right_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_right_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_right_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_right_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_right_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_right_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_right_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_right_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_right_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_right_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_right_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_right_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_right_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_right_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_right_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_right_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_left_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_left_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_left_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_left_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_left_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_left_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_left_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_left_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_left_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_left_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_left_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_left_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_left_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_left_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_left_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_left_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_down_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_down_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_down_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_down_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_down_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_down_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_down_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_down_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_down_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_down_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_down_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_down_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_down_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_down_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/wujiang_down_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/wujiang_down_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/tree_dark.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/tree_dark.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/tree_dark.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/tree_dark.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_up_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_up_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_up_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_up_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_up_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_up_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_up_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_up_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_up_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_up_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_up_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_up_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_up_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_up_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_up_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_up_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_right_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_right_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_right_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_right_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_right_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_right_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_right_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_right_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_right_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_right_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_right_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_right_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_right_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_right_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_right_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_right_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_left_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_left_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_left_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_left_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_left_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_left_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_left_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_left_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_left_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_left_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_left_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_left_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_left_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_left_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_left_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_left_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_down_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_down_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_down_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_down_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_down_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_down_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_down_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_down_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_down_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_down_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_down_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_down_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_down_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_down_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/taifu_down_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/taifu_down_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/struct_temple.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/struct_temple.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/struct_temple.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/struct_temple.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/struct_hall.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/struct_hall.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/struct_hall.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/struct_hall.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/shop_white.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/shop_white.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/shop_white.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/shop_white.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/shop_red2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/shop_red2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/shop_red2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/shop_red2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/shop_red1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/shop_red1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/shop_red1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/shop_red1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/shop_orange2f.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/shop_orange2f.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/shop_orange2f.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/shop_orange2f.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/shop_herb.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/shop_herb.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/shop_herb.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/shop_herb.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/shop_green.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/shop_green.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/shop_green.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/shop_green.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/shop_blue.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/shop_blue.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/shop_blue.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/shop_blue.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/shadow.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/shadow.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/shadow.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/shadow.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/prop_torii.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/prop_torii.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/prop_torii.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/prop_torii.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/prop_crate.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/prop_crate.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/prop_crate.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/prop_crate.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_up_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_up_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_up_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_up_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_up_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_up_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_up_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_up_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_up_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_up_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_up_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_up_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_up_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_up_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_up_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_up_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_right_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_right_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_right_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_right_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_right_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_right_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_right_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_right_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_right_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_right_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_right_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_right_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_right_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_right_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_right_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_right_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_left_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_left_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_left_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_left_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_left_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_left_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_left_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_left_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_left_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_left_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_left_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_left_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_left_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_left_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_left_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_left_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_down_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_down_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_down_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_down_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_down_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_down_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_down_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_down_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_down_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_down_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_down_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_down_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_down_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_down_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/player_down_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/player_down_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_up_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_up_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_up_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_up_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_up_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_up_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_up_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_up_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_up_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_up_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_up_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_up_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_up_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_up_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_up_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_up_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_right_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_right_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_right_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_right_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_right_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_right_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_right_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_right_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_right_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_right_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_right_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_right_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_right_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_right_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_right_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_right_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_left_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_left_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_left_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_left_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_left_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_left_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_left_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_left_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_left_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_left_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_left_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_left_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_left_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_left_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_left_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_left_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_down_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_down_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_down_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_down_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_down_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_down_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_down_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_down_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_down_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_down_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_down_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_down_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_down_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_down_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/nong_down_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/nong_down_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/map_ground.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/map_ground.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/map_ground.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/map_ground.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/inn_pink.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/inn_pink.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/inn_pink.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/inn_pink.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hut_b.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hut_b.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hut_b.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hut_b.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hut_a.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hut_a.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hut_a.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hut_a.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_up_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_up_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_up_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_up_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_up_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_up_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_up_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_up_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_up_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_up_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_up_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_up_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_up_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_up_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_up_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_up_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_right_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_right_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_right_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_right_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_right_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_right_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_right_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_right_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_right_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_right_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_right_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_right_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_right_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_right_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_right_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_right_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_left_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_left_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_left_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_left_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_left_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_left_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_left_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_left_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_left_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_left_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_left_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_left_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_left_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_left_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_left_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_left_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_down_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_down_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_down_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_down_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_down_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_down_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_down_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_down_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_down_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_down_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_down_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_down_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_down_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_down_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/hubu_down_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/hubu_down_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/house_brown.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/house_brown.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/house_brown.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/house_brown.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_up_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_up_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_up_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_up_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_up_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_up_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_up_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_up_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_up_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_up_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_up_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_up_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_up_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_up_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_up_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_up_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_right_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_right_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_right_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_right_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_right_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_right_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_right_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_right_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_right_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_right_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_right_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_right_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_right_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_right_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_right_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_right_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_left_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_left_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_left_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_left_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_left_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_left_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_left_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_left_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_left_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_left_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_left_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_left_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_left_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_left_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_left_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_left_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_down_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_down_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_down_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_down_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_down_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_down_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_down_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_down_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_down_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_down_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_down_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_down_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_down_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_down_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/guoshi_down_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/guoshi_down_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_up_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_up_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_up_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_up_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_up_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_up_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_up_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_up_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_up_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_up_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_up_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_up_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_up_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_up_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_up_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_up_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_right_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_right_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_right_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_right_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_right_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_right_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_right_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_right_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_right_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_right_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_right_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_right_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_right_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_right_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_right_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_right_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_left_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_left_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_left_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_left_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_left_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_left_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_left_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_left_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_left_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_left_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_left_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_left_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_left_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_left_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_left_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_left_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_down_3.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_down_3.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_down_3.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_down_3.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_down_2.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_down_2.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_down_2.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_down_2.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_down_1.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_down_1.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_down_1.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_down_1.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_down_0.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_down_0.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/gongzhu_down_0.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/gongzhu_down_0.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/face_wujiang.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/face_wujiang.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/face_wujiang.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/face_wujiang.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/face_taifu.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/face_taifu.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/face_taifu.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/face_taifu.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/face_hubu.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/face_hubu.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/face_hubu.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/face_hubu.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/face_guoshi.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/face_guoshi.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/face_guoshi.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/face_guoshi.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/face_nong.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/face_nong.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/face_nong.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/face_nong.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/face_gongzhu.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/face_gongzhu.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/face_gongzhu.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/face_gongzhu.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/bush.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/bush.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/bush.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/bush.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/blossom_white.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/blossom_white.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/blossom_white.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/blossom_white.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/blossom_pink.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/blossom_pink.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/blossom_pink.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/blossom_pink.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/blossom_orange.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/blossom_orange.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/blossom_orange.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/blossom_orange.png
+
+CopyPNGFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/blossom_green.png /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/blossom_green.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Art/blossom_green.png /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/blossom_green.png
+
+CompileAssetCatalogVariant thinned /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Assets.xcassets (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/actool /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Assets.xcassets --compile /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_generated_info.plist_thinned
+/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver ZhenDeKPI normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    builtin-SwiftDriver -- /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ZhenDeKPI -O -whole-module-optimization @/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -target arm64-apple-ios16.0 -g -module-cache-path /Users/vagrant/git/zhendekpi-src/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos -F /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos -c -num-threads 5 -Xcc -ivfsstatcache -Xcc /Users/vagrant/git/zhendekpi-src/build/SDKStatCaches.noindex/iphoneos27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd18271e441eb74d063cb5aaf375f0818b4.sdkstatcache -output-file-map /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/vagrant/git/zhendekpi-src/build/ModuleCache.noindex -sdk-module-cache-path /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/vagrant/git/zhendekpi-src/build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI_const_extract_protocols.json -Xcc -iquote -Xcc /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-generated-files.hmap -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-own-target-headers.hmap -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-all-target-headers.hmap -Xcc -iquote -Xcc /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-project-headers.hmap -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources-normal/arm64 -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources/arm64 -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI-Swift.h -working-directory /Users/vagrant/git/zhendekpi-src -no-emit-module-separately-wmo
+
+LinkAssetCatalog /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Resources/Assets.xcassets (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    builtin-linkAssetCatalog --thinned /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_output/thinned --thinned-dependencies /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_generated_info.plist_unthinned --output /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app --plist-output /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/Assets.car (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+note: Emplaced /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/AppIcon60x60@2x.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+note: Emplaced /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/AppIcon76x76@2x~ipad.png (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+
+ProcessInfoPlistFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/Info.plist /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Info.plist (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    builtin-infoPlistUtility /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/Info.plist
+
+SwiftDriver\ Compilation ZhenDeKPI normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    builtin-Swift-Compilation -- /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ZhenDeKPI -O -whole-module-optimization @/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -target arm64-apple-ios16.0 -g -module-cache-path /Users/vagrant/git/zhendekpi-src/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos -F /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos -c -num-threads 5 -Xcc -ivfsstatcache -Xcc /Users/vagrant/git/zhendekpi-src/build/SDKStatCaches.noindex/iphoneos27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd18271e441eb74d063cb5aaf375f0818b4.sdkstatcache -output-file-map /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/vagrant/git/zhendekpi-src/build/ModuleCache.noindex -sdk-module-cache-path /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/vagrant/git/zhendekpi-src/build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI_const_extract_protocols.json -Xcc -iquote -Xcc /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-generated-files.hmap -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-own-target-headers.hmap -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-all-target-headers.hmap -Xcc -iquote -Xcc /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-project-headers.hmap -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources-normal/arm64 -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources/arm64 -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI-Swift.h -working-directory /Users/vagrant/git/zhendekpi-src -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/DeveloperToolsSupport-199LL3OKBUA36VQNKYIT6O238.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_float-6G3KJPQN1EUGKL2J9XSOQJ1QE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_stddef-6B63C6KEOWXPI6WWBXDOUIBOH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_stdbool-EXSI5Q2WWFR5O91T4W4PHN6AR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_stdarg-398MXLE01X65ANPABC9DUSDH6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/SwiftShims-3AWA424GDC18VZGPT6FE2LYZ7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/ptrauth-30B5WXP84HX6Z6BV4UHXK4GDG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_AvailabilityInternal-4ACSXJJ1YRY73BMRJI42A3A8K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/ptrcheck-RMM6HSKNEE9T3D588BYD7F8D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-5CF89X12B0CVVKWEXS9KP9RL5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_DarwinFoundation1-B2XG550E6Z47VNUSC402ILR53.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_limits-E035JHSYAGE3NP6O1W83HVA80.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_DarwinFoundation2-ANE4WNBNMZEN7YP0C0K4TB1TZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/sys_types-2RO7OFWKGZ4O1LCTXXKZD3T7X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/string_h-15WJL6O8LL16UB0PD3G36NE6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_stdint-EF3YY3JB0Y6GVECHUYQSD15AS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_tgmath-DH1233CCA8K64AWBWYBGCCVN0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_DarwinFoundation3-CFIYTODRJBO5Y6GK3NJ90LFRQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_stdatomic-72OC7R582NNOCFRQ7S8ZYER2K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_intrinsics-QH24Y8TE1T3C2SS348FD3L2W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_inttypes-4P4ALEHVLJFKS8V0KLW9KEEIR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/Darwin-C975XOTMK00NNBRBZGPBHOWMU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/simd-67QJAU29W2DA5Y7ZX2Q1PWAQ2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/ObjectiveC-C0JDA73F574JV0E464UC82OQF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/MachO-EREV8BVW8PQMDZN196FT23BE9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/os_object-4XEH7IZJDY5N1JBOROOK6SCL2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/os_workgroup-BTZD4J9QVH3YLBWPJREKO96CC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/Dispatch-D4ZQCEFVZ2GCMQ5D9EXLK5Z6J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/Spatial-7VHV0YA5OENGMUYXZR75NGBKP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/XPC-C6T60WFFSV7BXZVKPB9ZA43MU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreFoundation-9C8OY2NQR3R2NMUD49WA7KWGR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/os-ZEW4ZTLC82OZY3UXB5FQSS0A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CFNetwork-9SPGV2JTU21IGYCRCMNUSXFJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/Security-2HHVSKTJT5CLWGE5NKSKF5MKV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreAudioTypes-EPADHDSJ9BV8NEGEHV6SNJDJE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreGraphics-63J044W5XGFUX6V265L5LWM6J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreAudio-6ONBKGQIU02WCG0JB1Y3JMMY8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/Foundation-7ICODUOIH3WIBQMSEQATKIHIP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/ImageIO-C1E85S29FLZRP6RY7448E3O7P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreText-1J22MI4R7UO1TW436TLFBZM8F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/FileProvider-4D2EU2LJ4FB3EOIT8CMI3FMA0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/OSLog-C9MT07G1KWQNVY20MPPN8XQ4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/UserNotifications-AL9OKE0QOB92UCS6FU4WXVWJ4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_LocationEssentials-52LMHRDCFTUEWN95OCDTVGX04.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreData-C0M9WXLDJ5E2LE5JFS6FHNMUG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-72LQFFCYL7FKMU7MFNYEYTQ82.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/UIUtilities-7ROJ1AZRJWXXWNR9KT1OVNDXG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/DataDetection-89L6PA3YEQXCYVZ9I71BYNJG1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/Accessibility-C71ZM65JBEOXMPDR8WUGBR64C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/Symbols-DHB1YMK411CDH2FHMQFU19FX2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/ModelIO-25YG78YMG763K143V818B97JP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/IOSurface-R593XBVR2XDBH1GG2BFNBGDI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreLocation-5JZS5JN9I1KV7MFFDK3UD839D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreTransferable-78AI1HORYGHW51ZBJQLZY2Q4X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/OpenGLES-Y3JVJIB5O04KJN1CZT49CFUD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/Metal-8LGLNAYBPD3QHGNXCJWKPJ0K2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreMotion-4ZHXXTHBE82SN8QU0317OXHJ8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreVideo-1AJBS5TF1PXMVOC3Q66O5KBDA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreMedia-1B5B4E4URUSYFYC8417LOE5K8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/QuartzCore-68PO2SKAHXWBBU5D8NUKXEE7H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreImage-3FAREN70YHE0AR3W5YYYWW2MQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/SwiftUICore-5DYC0TLGJA4G09MQVXX114TC1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/UIKit-138T07MUPW7ANGFM0Q4MZF9P3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/GLKit-8ZXFBXWYYE3CZXG0JR4Z2N2WY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/SwiftUI-6TWTXEV1GTAAF9ULR40866UFH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/SpriteKit-AYJVJDZIFCKH46KXLF7FJ34I4.pcm
+
+SwiftCompile normal arm64 Compiling\ AssessmentView.swift,\ EventDialogView.swift,\ EventLibrary.swift,\ GameModels.swift,\ GameScene.swift,\ GameScreen.swift,\ GameState.swift,\ JoystickView.swift,\ RootView.swift,\ RulesCardView.swift,\ StartView.swift,\ Theme.swift,\ WorldMapData.swift,\ ZhenDeKPIApp.swift,\ GeneratedAssetSymbols.swift /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/UI/AssessmentView.swift /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/UI/EventDialogView.swift /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Models/EventLibrary.swift /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Models/GameModels.swift /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Game/GameScene.swift /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/UI/GameScreen.swift /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Models/GameState.swift /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/UI/JoystickView.swift /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/UI/RootView.swift /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/UI/RulesCardView.swift /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/UI/StartView.swift /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/UI/Theme.swift /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/Game/WorldMapData.swift /Users/vagrant/git/zhendekpi-src/ZhenDeKPI/App/ZhenDeKPIApp.swift /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/Metal.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/Symbols.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/CoreGraphics.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/DeveloperToolsSupport.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/FileProvider.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/CoreTransferable.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/CoreImage.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/OSLog.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/ImageIO.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/UIKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/os.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/DataDetection.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/CoreVideo.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/CoreLocation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/CoreMedia.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/QuartzCore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/simd.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/CoreText.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/SwiftUICore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/Accessibility.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/_SpriteKit_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/ModelIO.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/CoreMotion.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/GLKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/SpriteKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/Spatial.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/CoreAudio.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.2/CoreData.swiftmodule/arm64e-apple-ios.swiftmodule /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_tgmath-DH1233CCA8K64AWBWYBGCCVN0.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/XPC-C6T60WFFSV7BXZVKPB9ZA43MU.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/os-ZEW4ZTLC82OZY3UXB5FQSS0A.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreAudio-6ONBKGQIU02WCG0JB1Y3JMMY8.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/sys_types-2RO7OFWKGZ4O1LCTXXKZD3T7X.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/ImageIO-C1E85S29FLZRP6RY7448E3O7P.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/DeveloperToolsSupport-199LL3OKBUA36VQNKYIT6O238.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/ObjectiveC-C0JDA73F574JV0E464UC82OQF.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/Darwin-C975XOTMK00NNBRBZGPBHOWMU.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_inttypes-4P4ALEHVLJFKS8V0KLW9KEEIR.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_AvailabilityInternal-4ACSXJJ1YRY73BMRJI42A3A8K.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/Metal-8LGLNAYBPD3QHGNXCJWKPJ0K2.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/UIUtilities-7ROJ1AZRJWXXWNR9KT1OVNDXG.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/Dispatch-D4ZQCEFVZ2GCMQ5D9EXLK5Z6J.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/Accessibility-C71ZM65JBEOXMPDR8WUGBR64C.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_stddef-6B63C6KEOWXPI6WWBXDOUIBOH.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/DataDetection-89L6PA3YEQXCYVZ9I71BYNJG1.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-72LQFFCYL7FKMU7MFNYEYTQ82.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/ptrauth-30B5WXP84HX6Z6BV4UHXK4GDG.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreFoundation-9C8OY2NQR3R2NMUD49WA7KWGR.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/MachO-EREV8BVW8PQMDZN196FT23BE9.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreImage-3FAREN70YHE0AR3W5YYYWW2MQ.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreAudioTypes-EPADHDSJ9BV8NEGEHV6SNJDJE.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/OSLog-C9MT07G1KWQNVY20MPPN8XQ4.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_float-6G3KJPQN1EUGKL2J9XSOQJ1QE.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreData-C0M9WXLDJ5E2LE5JFS6FHNMUG.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_LocationEssentials-52LMHRDCFTUEWN95OCDTVGX04.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_limits-E035JHSYAGE3NP6O1W83HVA80.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/ptrcheck-RMM6HSKNEE9T3D588BYD7F8D.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/string_h-15WJL6O8LL16UB0PD3G36NE6.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreText-1J22MI4R7UO1TW436TLFBZM8F.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/UIKit-138T07MUPW7ANGFM0Q4MZF9P3.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreTransferable-78AI1HORYGHW51ZBJQLZY2Q4X.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/SwiftUICore-5DYC0TLGJA4G09MQVXX114TC1.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_DarwinFoundation1-B2XG550E6Z47VNUSC402ILR53.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreMedia-1B5B4E4URUSYFYC8417LOE5K8.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/Security-2HHVSKTJT5CLWGE5NKSKF5MKV.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_stdarg-398MXLE01X65ANPABC9DUSDH6.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_stdbool-EXSI5Q2WWFR5O91T4W4PHN6AR.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/SpriteKit-AYJVJDZIFCKH46KXLF7FJ34I4.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/os_object-4XEH7IZJDY5N1JBOROOK6SCL2.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/Foundation-7ICODUOIH3WIBQMSEQATKIHIP.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CFNetwork-9SPGV2JTU21IGYCRCMNUSXFJ.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/QuartzCore-68PO2SKAHXWBBU5D8NUKXEE7H.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_intrinsics-QH24Y8TE1T3C2SS348FD3L2W.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/UserNotifications-AL9OKE0QOB92UCS6FU4WXVWJ4.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreVideo-1AJBS5TF1PXMVOC3Q66O5KBDA.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/Symbols-DHB1YMK411CDH2FHMQFU19FX2.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/GLKit-8ZXFBXWYYE3CZXG0JR4Z2N2WY.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-5CF89X12B0CVVKWEXS9KP9RL5.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/Spatial-7VHV0YA5OENGMUYXZR75NGBKP.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/IOSurface-R593XBVR2XDBH1GG2BFNBGDI.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_stdint-EF3YY3JB0Y6GVECHUYQSD15AS.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_DarwinFoundation3-CFIYTODRJBO5Y6GK3NJ90LFRQ.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreMotion-4ZHXXTHBE82SN8QU0317OXHJ8.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_DarwinFoundation2-ANE4WNBNMZEN7YP0C0K4TB1TZ.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreGraphics-63J044W5XGFUX6V265L5LWM6J.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/simd-67QJAU29W2DA5Y7ZX2Q1PWAQ2.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/CoreLocation-5JZS5JN9I1KV7MFFDK3UD839D.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/SwiftShims-3AWA424GDC18VZGPT6FE2LYZ7.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/_Builtin_stdatomic-72OC7R582NNOCFRQ7S8ZYER2K.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/SwiftUI-6TWTXEV1GTAAF9ULR40866UFH.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/ModelIO-25YG78YMG763K143V818B97JP.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/FileProvider-4D2EU2LJ4FB3EOIT8CMI3FMA0.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/os_workgroup-BTZD4J9QVH3YLBWPJREKO96CC.pcm /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules/OpenGLES-Y3JVJIB5O04KJN1CZT49CFUD.pcm /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI-dependencies-1.json (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+
+SwiftCompile normal arm64 (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling AssessmentView.swift, EventDialogView.swift, EventLibrary.swift, GameModels.swift, GameScene.swift, GameScreen.swift, GameState.swift, JoystickView.swift, RootView.swift, RulesCardView.swift, StartView.swift, Theme.swift, WorldMapData.swift, ZhenDeKPIApp.swift, GeneratedAssetSymbols.swift (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+
+SwiftDriver\ Compilation\ Requirements ZhenDeKPI normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ZhenDeKPI -O -whole-module-optimization @/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -target arm64-apple-ios16.0 -g -module-cache-path /Users/vagrant/git/zhendekpi-src/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos -F /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos -c -num-threads 5 -Xcc -ivfsstatcache -Xcc /Users/vagrant/git/zhendekpi-src/build/SDKStatCaches.noindex/iphoneos27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd18271e441eb74d063cb5aaf375f0818b4.sdkstatcache -output-file-map /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/vagrant/git/zhendekpi-src/build/ModuleCache.noindex -sdk-module-cache-path /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/vagrant/git/zhendekpi-src/build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI_const_extract_protocols.json -Xcc -iquote -Xcc /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-generated-files.hmap -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-own-target-headers.hmap -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-all-target-headers.hmap -Xcc -iquote -Xcc /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI-project-headers.hmap -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources-normal/arm64 -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources/arm64 -Xcc -I/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI-Swift.h -working-directory /Users/vagrant/git/zhendekpi-src -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources/ZhenDeKPI-Swift.h /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI-Swift.h (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    builtin-swiftHeaderTool -arch arm64 /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI-Swift.h -o /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/DerivedSources/ZhenDeKPI-Swift.h
+
+Copy /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.swiftmodule/arm64-apple-ios.swiftmodule /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.swiftmodule (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.swiftmodule /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.swiftmodule/arm64-apple-ios.swiftdoc /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.swiftdoc (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.swiftdoc /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.swiftsourceinfo (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.swiftsourceinfo /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Copy /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.swiftmodule/arm64-apple-ios.abi.json /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.abi.json (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.abi.json /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.swiftmodule/arm64-apple-ios.abi.json
+
+Ld /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/ZhenDeKPI normal (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0 -isysroot /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk -Os -Xlinker -no_warn_duplicate_libraries -L/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos -F/Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos -filelist /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI_lto.o -Xlinker -dependency_info -Xlinker /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.swiftmodule -o /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/ZhenDeKPI
+
+CopySwiftLibs /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/ZhenDeKPI --scan-folder /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/Frameworks --scan-folder /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/PlugIns --scan-folder /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/SystemExtensions --scan-folder /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.94aIEp/Metal.xctoolchain --toolchain /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.94aIEp/Metal.xctoolchain --module-name ZhenDeKPI --sdk-root /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 16.0 --bundle-identifier com.zhendekpi.game --output /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app --target-triple arm64-apple-ios16.0 --binary-file /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/ZhenDeKPI --dependency-file /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI_dependency_info.dat --stringsdata-file /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.SwiftFileList --metadata-file-list /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI.DependencyMetadataFileList --static-metadata-file-list /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI.DependencyStaticMetadataFileList --swift-const-vals-list /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/Objects-normal/arm64/ZhenDeKPI.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-31 01:31:35.842 appintentsmetadataprocessor[4581:16899] Starting App Intents metadata extraction
+2026-12-31 01:31:35.849 appintentsmetadataprocessor[4581:16899] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+GenerateDSYMFile /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app.dSYM /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/ZhenDeKPI (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    export PATH\=/Applications/Xcode-27.2.0.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/PlugIns/SWBUniversalPlatformPlugin.bundle/Contents/Frameworks/SWBUniversalPlatform.framework/Resources:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.94aIEp/Metal.xctoolchain/usr/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.94aIEp/Metal.xctoolchain/usr/local/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.94aIEp/Metal.xctoolchain/usr/libexec:/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin:/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/bin:/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec:/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/bin:/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/local/bin:/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin:/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/local/bin:/Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin:/Applications/Xcode-27.2.0.app/Contents/Developer/usr/local/bin:/Users/vagrant/.bitrise/tools:/Users/vagrant/.asdf/shims:/Users/vagrant/.asdf/bin:/opt/homebrew/opt/curl/bin:/Users/vagrant/.jenv/shims:/Users/vagrant/.local/bin:/Users/vagrant/.rbenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin:/opt/homebrew/share/google-cloud-sdk/bin:/Users/vagrant/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/Users/vagrant/go/bin:/Users/vagrant/.pub-cache/bin:/Users/vagrant/fvm/default/bin:/Users/vagrant/bitrise/tools/cmd-bridge/bin/osx:/usr/local/share/android-sdk/platform-tools:/usr/local/share/android-sdk/cmdline-tools/latest/bin:/Users/vagrant/.mint/bin:/Users/vagrant/.jenv/bin
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/ZhenDeKPI -o /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app.dSYM
+
+AppIntentsSSUTraining (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/Info.plist --temp-dir-path /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ssu --bundle-id com.zhendekpi.game --product-path /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app --extracted-metadata-path /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/Metadata.appintents --metadata-file-list /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ZhenDeKPI.build/Release-iphoneos/ZhenDeKPI.build/ZhenDeKPI.DependencyMetadataFileList --source-file /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app/Info.plist --archive-ssu-assets
+2026-12-31 01:31:35.867 appintentsnltrainingprocessor[4583:16901] Parsing options for appintentsnltrainingprocessor
+2026-12-31 01:31:35.867 appintentsnltrainingprocessor[4583:16901] Starting AppIntents SSU YAML Generation
+2026-12-31 01:31:35.870 appintentsnltrainingprocessor[4583:16901] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    builtin-RegisterExecutionPolicyException /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app
+
+Validate /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    builtin-validationUtility /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app (in target 'ZhenDeKPI' from project 'ZhenDeKPI')
+    cd /Users/vagrant/git/zhendekpi-src
+    /usr/bin/touch -c /Users/vagrant/git/zhendekpi-src/build/Build/Products/Release-iphoneos/ZhenDeKPI.app
+
+PruneExplicitPrecompiledModules /Users/vagrant/git/zhendekpi-src/build/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/vagrant/git/zhendekpi-src/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **
+
