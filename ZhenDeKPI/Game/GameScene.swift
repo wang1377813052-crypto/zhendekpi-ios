@@ -85,7 +85,7 @@ final class NPCNode: SKNode {
     let npcId: String
     private let bubble: SKNode
 
-    init(npcId: String) {
+    init(npcId: String, bubble: String = "奏") {
         self.npcId = npcId
 
         let shape = SKShapeNode(rectOf: CGSize(width: 18, height: 15), cornerRadius: 5)
@@ -94,7 +94,7 @@ final class NPCNode: SKNode {
         shape.lineWidth = 1
 
         let label = SKLabelNode(fontNamed: "PingFangSC-Semibold")
-        label.text = "奏"
+        label.text = bubble
         label.fontSize = 9
         label.fontColor = UIColor(red: 0.70, green: 0.23, blue: 0.17, alpha: 1)
         label.verticalAlignmentMode = .center
@@ -185,7 +185,7 @@ final class GameScene: SKScene {
         }
 
         for spawn in WorldMapData.npcSpawns {
-            let npc = NPCNode(npcId: spawn.id)
+            let npc = NPCNode(npcId: spawn.id, bubble: spawn.bubble)
             npc.position = CGPoint(x: spawn.x, y: spawn.y)
             npc.zPosition = -spawn.y
             worldNode.addChild(npc)
@@ -326,7 +326,12 @@ final class GameScene: SKScene {
                     nearestId = id
                 }
             }
-            game?.updateNearbyNPC(nearestId)
+            if let game = self.game {
+                let moved: CGFloat = moving ? playerSpeed * dt : 0
+                game.updateTravelProgress(moved, x: hero.position.x, y: hero.position.y)
+                game.updateLocation(x: hero.position.x, y: hero.position.y)
+                game.updateNearbyNPC(nearestId)
+            }
         }
     }
 

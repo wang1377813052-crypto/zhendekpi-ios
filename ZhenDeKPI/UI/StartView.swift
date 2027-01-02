@@ -39,11 +39,17 @@ struct StartView: View {
                 .frame(maxWidth: 380)
                 .padding(.horizontal, 28)
 
-                Text("六位大人 · 十八桩麻烦事 · 美术素材来自 Ninja Adventure（CC0）")
+                Text("v2.0 · 六大人 · 十八奏折 · 十四奇遇 · 征战 / 后宫 / 健康 · 素材 Ninja Adventure（CC0）")
                     .font(Fonts.sans(10, weight: .medium))
-                    .foregroundColor(Palette.inkSoft.opacity(0.75))
+                    .foregroundColor(Palette.paperLight.opacity(0.95))
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal, 24)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 7)
+                    .background(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .fill(Palette.ink.opacity(0.55))
+                    )
+                    .padding(.horizontal, 20)
                     .padding(.top, 14)
                     .padding(.bottom, 10)
             }
@@ -64,21 +70,11 @@ struct StartView: View {
 
     private var background: some View {
         ZStack {
-            LinearGradient(
-                colors: [Palette.paperLight, Palette.paper, Palette.paperDark],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            Circle()
-                .fill(Palette.crimson.opacity(0.10))
-                .frame(width: 260, height: 260)
-                .offset(x: 120, y: -230)
-            Circle()
-                .fill(Palette.gold.opacity(0.14))
-                .frame(width: 190, height: 190)
-                .offset(x: -140, y: 270)
+            bundleImage("ui_title_bg")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
         }
-        .ignoresSafeArea()
     }
 
     // MARK: - 标题
@@ -131,12 +127,13 @@ struct StartView: View {
     // MARK: - 玩法特色
 
     private var featureRow: some View {
-        HStack(spacing: 8) {
-            featureChip(icon: "figure.walk", text: "逛街触发事件")
-            featureChip(icon: "doc.text.fill", text: "批折改变 KPI")
-            featureChip(icon: "chart.bar.fill", text: "月考评定 S~D")
+        HStack(spacing: 6) {
+            featureChip(icon: "figure.walk", text: "巡游遇奇事")
+            featureChip(icon: "shield.lefthalf.filled", text: "征战四方")
+            featureChip(icon: "person.2.fill", text: "后宫子嗣")
+            featureChip(icon: "chart.bar.fill", text: "月考 S~D")
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 12)
     }
 
     private func featureChip(icon: String, text: String) -> some View {

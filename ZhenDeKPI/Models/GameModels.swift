@@ -3,7 +3,7 @@ import SwiftUI
 // MARK: - KPI 指标
 
 enum KPIStat: String, CaseIterable, Identifiable {
-    case treasury, people, prestige, health
+    case treasury, people, prestige, health, troops
 
     var id: String { rawValue }
 
@@ -13,6 +13,7 @@ enum KPIStat: String, CaseIterable, Identifiable {
         case .people: return "民心"
         case .prestige: return "威望"
         case .health: return "龙体"
+        case .troops: return "兵力"
         }
     }
 
@@ -22,6 +23,7 @@ enum KPIStat: String, CaseIterable, Identifiable {
         case .people: return "person.3.fill"
         case .prestige: return "crown.fill"
         case .health: return "heart.fill"
+        case .troops: return "shield.fill"
         }
     }
 
@@ -31,6 +33,7 @@ enum KPIStat: String, CaseIterable, Identifiable {
         case .people: return Color(red: 0.24, green: 0.56, blue: 0.34)
         case .prestige: return Color(red: 0.72, green: 0.24, blue: 0.18)
         case .health: return Color(red: 0.82, green: 0.36, blue: 0.42)
+        case .troops: return Color(red: 0.34, green: 0.45, blue: 0.62)
         }
     }
 
@@ -40,6 +43,7 @@ enum KPIStat: String, CaseIterable, Identifiable {
         case .people: return "水能载舟，也能吐槽"
         case .prestige: return "说话得有人听"
         case .health: return "身体是治国的本钱"
+        case .troops: return "枪杆子里面出政权"
         }
     }
 }
@@ -49,6 +53,7 @@ struct KPIStats: Equatable {
     var people: Int = 60
     var prestige: Int = 60
     var health: Int = 60
+    var troops: Int = 55
 
     subscript(stat: KPIStat) -> Int {
         get {
@@ -57,6 +62,7 @@ struct KPIStats: Equatable {
             case .people: return people
             case .prestige: return prestige
             case .health: return health
+            case .troops: return troops
             }
         }
         set {
@@ -66,16 +72,17 @@ struct KPIStats: Equatable {
             case .people: people = clamped
             case .prestige: prestige = clamped
             case .health: health = clamped
+            case .troops: troops = clamped
             }
         }
     }
 
     var average: Double {
-        Double(treasury + people + prestige + health) / 4.0
+        Double(treasury + people + prestige + health + troops) / 5.0
     }
 }
 
-// MARK: - 奏折事件
+// MARK: - 奏折 / 巡游事件
 
 struct StatEffect: Identifiable {
     let id = UUID()
@@ -92,7 +99,7 @@ struct EventChoice: Identifiable {
 
 struct CourtEvent: Identifiable {
     let id: String
-    let npcId: String
+    let npcId: String        // 大人 id 或 "travel"（巡游奇遇）
     let title: String
     let body: String
     let choices: [EventChoice]
@@ -114,6 +121,123 @@ struct NPCDefinition: Identifiable {
     let locationName: String
     let intro: String
     let faceName: String
+    /// 走近时打开的面板（nil 表示按奏折队列触发事件）
+    let panel: PanelKind?
+}
+
+// MARK: - 面板
+
+enum PanelKind: String, CaseIterable, Identifiable {
+    case harem, war, health
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .harem: return "后宫"
+        case .war: return "征战"
+        case .health: return "太医院"
+        }
+    }
+
+    var iconName: String {
+        switch self {
+        case .harem: return "person.2.fill"
+        case .war: return "shield.lefthalf.filled"
+        case .health: return "cross.case.fill"
+        }
+    }
+}
+
+// MARK: - 健康状态
+
+enum HealthState: String, Equatable {
+    case healthy
+    case tired
+    case cold
+
+    var title: String {
+        switch self {
+        case .healthy: return "圣体康健"
+        case .tired: return "积劳成乏"
+        case .cold: return "偶感风寒"
+        }
+    }
+
+    var detail: String {
+        switch self {
+        case .healthy: return "龙精虎猛，批折子都带风。"
+        case .tired: return "精力不济，决断力下降（奏折效果打七折）。多静养，少熬夜。"
+        case .cold: return "鼻塞头疼，奏折效果打八折。太医诊治或静养月余可愈。"
+        }
+    }
+}
+
+// MARK: - 后宫
+
+struct Consort: Identifiable, Equatable {
+    let id: String
+    let name: String
+    let title: String
+    let spriteKey: String
+    let faceName: String
+    var favor: Int                 // 0~100
+    var pregnantMonths: Int?       // 剩余月数，nil 为未孕
+
+    var favorTitle: String {
+        switch favor {
+        case 80...: return "圣眷正浓"
+        case 60..<80: return "颇得圣心"
+        case 40..<60: return "平平淡淡"
+        case 20..<40: return "渐被冷落"
+        default: return "形同冷宫"
+        }
+    }
+}
+
+enum ChildGender: String, Equatable {
+    case prince = "皇子"
+    case princess = "公主"
+}
+
+struct PrinceChild: Identifiable, Equatable {
+    let id: String
+    let name: String
+    let gender: ChildGender
+    let motherId: String
+    var ageMonths: Int
+    var learning: Int              // 学识
+    var valor: Int                 // 武艺
+    var virtue: Int                // 仁德
+    let talent: Int                // 天资（出生即定）
+    var trainedThisMonth: Bool = false
+
+    var ageText: String {
+        if ageMonths < 12 { return "\(ageMonths) 个月" }
+        let y = ageMonths / 12
+        let m = ageMonths % 12
+        return m == 0 ? "\(y) 岁" : "\(y) 岁 \(m) 个月"
+    }
+}
+
+// MARK: - 征战
+
+struct EnemyPower: Identifiable, Equatable {
+    let id: String
+    let name: String
+    let style: String
+    var strength: Int              // 军力
+    var states: Int                // 州数
+    var hostility: Int             // 敌意 0~100
+    var defeated: Bool = false
+
+    var statesTitle: String { defeated ? "已灭国" : "剩 \(states) 州" }
+}
+
+struct BattleReport: Equatable {
+    let enemyName: String
+    let win: Bool
+    let lines: [String]
 }
 
 // MARK: - 评级与结算
@@ -182,6 +306,8 @@ struct Assessment: Equatable {
     let stats: KPIStats
     let highlight: KPIStat
     let weakness: KPIStat
+    let ownedStates: Int
+    let childrenCount: Int
 }
 
 // MARK: - 失败结局
@@ -216,6 +342,12 @@ struct GameOverInfo: Equatable {
                 stat: stat,
                 title: "龙体告急 · 被强制休假",
                 body: "太医令诊完脉，开了三十六副苦药，又郑重地递上一份奏折：《关于请陛下长期休养（永久）的请示》。\n太后提笔批了两个字：准奏。"
+            )
+        case .troops:
+            return GameOverInfo(
+                stat: stat,
+                title: "兵力归零 · 无兵可用",
+                body: "校场空了，禁军打散的打散、跑路的跑路。北狄使者送来一封国书：「听闻贵国缺人，孤王愿友情赞助十万铁骑——顺便把皇城也接管了。」"
             )
         }
     }

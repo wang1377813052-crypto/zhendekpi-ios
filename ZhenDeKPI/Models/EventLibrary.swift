@@ -16,7 +16,8 @@ enum EventLibrary {
             role: "朝政",
             locationName: "金銮殿前",
             intro: "掌管朝政与祖制，话有点密。",
-            faceName: "face_taifu"
+            faceName: "face_taifu",
+            panel: nil
         ),
         NPCDefinition(
             id: "hubu",
@@ -25,7 +26,8 @@ enum EventLibrary {
             role: "财政",
             locationName: "钱庄门口",
             intro: "管着朕的钱袋子，眉头总皱着。",
-            faceName: "face_hubu"
+            faceName: "face_hubu",
+            panel: nil
         ),
         NPCDefinition(
             id: "nong",
@@ -34,7 +36,8 @@ enum EventLibrary {
             role: "民生",
             locationName: "集市街",
             intro: "民意的晴雨表，嗓门很大。",
-            faceName: "face_nong"
+            faceName: "face_nong",
+            panel: nil
         ),
         NPCDefinition(
             id: "guoshi",
@@ -43,7 +46,8 @@ enum EventLibrary {
             role: "玄学",
             locationName: "观星台",
             intro: "上知天文下知地理，就是不太靠谱。",
-            faceName: "face_guoshi"
+            faceName: "face_guoshi",
+            panel: nil
         ),
         NPCDefinition(
             id: "gongzhu",
@@ -52,7 +56,8 @@ enum EventLibrary {
             role: "宫廷",
             locationName: "御花园",
             intro: "消息灵通，花钱也灵通。",
-            faceName: "face_gongzhu"
+            faceName: "face_gongzhu",
+            panel: nil
         ),
         NPCDefinition(
             id: "wujiang",
@@ -61,13 +66,348 @@ enum EventLibrary {
             role: "军务",
             locationName: "南门牌坊",
             intro: "忠心耿耿，就是总缺钱。",
-            faceName: "face_wujiang"
+            faceName: "face_wujiang",
+            panel: nil
+        ),
+        NPCDefinition(
+            id: "taiyi",
+            name: "太医令",
+            title: "太医院院判",
+            role: "医疗",
+            locationName: "太医院",
+            intro: "把脉开方一手抓，最烦陛下熬夜。",
+            faceName: "face_taiyi",
+            panel: .health
+        ),
+        NPCDefinition(
+            id: "gugu",
+            name: "掌事姑姑",
+            title: "后宫总管",
+            role: "宫廷",
+            locationName: "后宫西苑",
+            intro: "后宫大小事，一本册子全记着。",
+            faceName: "face_gugu",
+            panel: .harem
+        ),
+        NPCDefinition(
+            id: "gufei",
+            name: "贵妃 · 苏氏",
+            title: "贵妃",
+            role: "后宫",
+            locationName: "后宫西苑",
+            intro: "琴棋书画样样通，就是爱攀比。",
+            faceName: "face_gufei",
+            panel: .harem
+        ),
+        NPCDefinition(
+            id: "shufei",
+            name: "淑妃 · 柳氏",
+            title: "淑妃",
+            role: "后宫",
+            locationName: "后宫西苑",
+            intro: "性子温婉，最爱在园子里喂鱼。",
+            faceName: "face_shufei",
+            panel: .harem
+        ),
+        NPCDefinition(
+            id: "wanpin",
+            name: "婉嫔 · 陈氏",
+            title: "婉嫔",
+            role: "后宫",
+            locationName: "后宫西苑",
+            intro: "入宫最晚，正努力刷存在感。",
+            faceName: "face_wanpin",
+            panel: .harem
+        ),
+        NPCDefinition(
+            id: "yicheng",
+            name: "老驿丞",
+            title: "城南驿站",
+            role: "巡游",
+            locationName: "郊野驿站",
+            intro: "出了这道门，天下奇遇管够。",
+            faceName: "face_yicheng",
+            panel: nil
         )
     ]
 
     static func npc(_ id: String) -> NPCDefinition? {
         npcs.first { $0.id == id }
     }
+
+    // MARK: - 后宫与敌国初始数据
+
+    static let initialConsorts: [Consort] = [
+        Consort(id: "gufei", name: "苏氏", title: "贵妃", spriteKey: "gufei", faceName: "face_gufei", favor: 55, pregnantMonths: nil),
+        Consort(id: "shufei", name: "柳氏", title: "淑妃", spriteKey: "shufei", faceName: "face_shufei", favor: 40, pregnantMonths: nil),
+        Consort(id: "wanpin", name: "陈氏", title: "婉嫔", spriteKey: "wanpin", faceName: "face_wanpin", favor: 30, pregnantMonths: nil)
+    ]
+
+    static let initialEnemies: [EnemyPower] = [
+        EnemyPower(id: "beidi", name: "北狄", style: "铁骑南下，边关告急", strength: 46, states: 6, hostility: 72),
+        EnemyPower(id: "nanzhao", name: "南诏", style: "依山而守，粮道难继", strength: 38, states: 4, hostility: 50),
+        EnemyPower(id: "haikou", name: "海寇", style: "犯我海疆，劫掠漕运", strength: 30, states: 3, hostility: 58)
+    ]
+
+    static let princeNames: [String] = ["承稷", "承煜", "承熙", "承衍", "承祐", "承澜", "承烨", "承昊", "承湛", "承翊"]
+    static let princessNames: [String] = ["乐瑶", "乐安", "乐宁", "乐仪", "乐淳", "乐宜", "乐珩", "乐姝"]
+
+    // MARK: - 巡游奇遇
+
+    static let travelEvents: [CourtEvent] = [
+        CourtEvent(
+            id: "travel_1",
+            npcId: "travel",
+            title: "官道 · 山贼拦路",
+            body: "官道旁树林里窜出十几个山贼，为首的拿把生锈大刀喊：「此山是我开！留下买路钱——顺便看看陛下要不要办个会员，以后过路打八折。」",
+            choices: [
+                EventChoice(
+                    text: "「给朕剿了！」",
+                    effects: fx((.troops, -4), (.prestige, 5), (.people, 2)),
+                    result: "随行卫队一拥而上。山贼头目跪地高呼：「好汉！不，好皇帝！」附近百姓拍手叫好，当晚官道恢复了太平。"
+                ),
+                EventChoice(
+                    text: "破财消灾，赶路要紧",
+                    effects: fx((.treasury, -6), (.prestige, -3)),
+                    result: "山贼收了银子，居然还开了张收据，盖章曰「平安费」。史官提笔记录时手都在抖。"
+                )
+            ]
+        ),
+        CourtEvent(
+            id: "travel_2",
+            npcId: "travel",
+            title: "官道 · 灾民拦驾",
+            body: "一群灾民跪在官道旁，捧着破碗：「陛下，家乡遭了旱灾，一路逃荒到此……」队伍排出去半里地。",
+            choices: [
+                EventChoice(
+                    text: "「开粥棚，再安排进附近州县安置。」",
+                    effects: fx((.treasury, -5), (.people, 6)),
+                    result: "粥棚从官道排到了城门口。有位老汉捧着粥碗哭了：「这辈子头一回，皇帝的粥是热的。」"
+                ),
+                EventChoice(
+                    text: "快马绕行，别耽误行程",
+                    effects: fx((.people, -6), (.treasury, 2)),
+                    result: "御驾扬长而去。当晚，城南茶馆里多了一段新评书：《陛下从臣的碗边路过》。"
+                )
+            ]
+        ),
+        CourtEvent(
+            id: "travel_3",
+            npcId: "travel",
+            title: "集市 · 十全大补丸",
+            body: "一位江湖郎中扯着嗓子：「十全大补丸！服之精神百倍！皇帝喝了都说好——当然，他没喝过。」随行太监居然有点心动。",
+            choices: [
+                EventChoice(
+                    text: "「买三副，朕试试。」",
+                    effects: fx((.treasury, -3), (.health, 4)),
+                    result: "陛下服后精神确实不错，连批十折都不困。太医令闻讯连夜赶来，只看了一眼药方，扶着门框半天没说出话。"
+                ),
+                EventChoice(
+                    text: "「轰走，别耽误朕巡游。」",
+                    effects: fx((.people, -1), (.prestige, 1)),
+                    result: "郎中卷铺盖跑路时还不忘吆喝：「今日拒绝大补丸，明日后悔一整年！」围观百姓倒是乐了。"
+                )
+            ]
+        ),
+        CourtEvent(
+            id: "travel_4",
+            npcId: "travel",
+            title: "山间 · 古寺上香",
+            body: "山间古寺香火缭绕，老住持合十相迎：「陛下结个善缘，庙里刚翻修完，正缺功德钱——啊不，正缺有缘人。」",
+            choices: [
+                EventChoice(
+                    text: "「捐香火五百两。」",
+                    effects: fx((.treasury, -4), (.people, 3), (.prestige, 2)),
+                    result: "老住持赠了陛下四个字：「少生气，多睡觉。」太医令听说后感动落泪：「总算有人替朕说话了。」"
+                ),
+                EventChoice(
+                    text: "「只游览，不上香。」",
+                    effects: fx((.health, 2)),
+                    result: "山风清朗，钟声悠远，陛下溜达了一下午。龙体是舒坦了，就是住持的眼神有点幽怨。"
+                )
+            ]
+        ),
+        CourtEvent(
+            id: "travel_5",
+            npcId: "travel",
+            title: "驿站 · 可疑的货郎",
+            body: "驿站里一个货郎问遍了南门布防，随行侍卫越听越不对——这位「货郎」的口音，分明是北边的。",
+            choices: [
+                EventChoice(
+                    text: "「拿下，送兵部审。」",
+                    effects: fx((.troops, 3), (.prestige, 3)),
+                    result: "细作袖中搜出了布防图，兵部按图加固了三处哨所。北狄可汗收到消息，气得把案几拍裂了。"
+                ),
+                EventChoice(
+                    text: "放走，再赠盘缠二十两",
+                    effects: fx((.people, 2), (.treasury, -3), (.prestige, -2)),
+                    result: "细作回国后逢人就夸天朝仁德。北狄可汗更气了：「孤要的是布防图，不是他的游记！」"
+                )
+            ]
+        ),
+        CourtEvent(
+            id: "travel_6",
+            npcId: "travel",
+            title: "官道 · 商队请护送",
+            body: "一支绸缎商队领队作揖：「陛下，前路不太平，可否派兵护送一程？辛苦费好商量。」",
+            choices: [
+                EventChoice(
+                    text: "派兵护送，抽一成佣钱",
+                    effects: fx((.treasury, 5), (.people, -2), (.troops, -1)),
+                    result: "商队平安抵达，一边交钱一边嘟囔「皇家护送就是贵」。不过一路太平，货价都涨了三成。"
+                ),
+                EventChoice(
+                    text: "免税护送，就当体察商情",
+                    effects: fx((.treasury, 2), (.people, 3), (.troops, -1)),
+                    result: "商队感动得当场给沿途各州写了表扬信。户部尚书看着免税文书，默默地把算盘抱紧了些。"
+                )
+            ]
+        ),
+        CourtEvent(
+            id: "travel_7",
+            npcId: "travel",
+            title: "田埂 · 老农拦驾",
+            body: "田埂上一位老农扑通跪下：「陛下！今年河流改道，几亩好田全成了沙地，秋粮怕是要绝收啊！」",
+            choices: [
+                EventChoice(
+                    text: "「免今年赋税，再拨河工银。」",
+                    effects: fx((.treasury, -4), (.people, 6)),
+                    result: "河工银当月就到了位。年底新渠通水那天，老农捧着一把新米非要塞给陛下的仪仗。"
+                ),
+                EventChoice(
+                    text: "「交户部核办。」",
+                    effects: fx((.people, -2), (.treasury, 1), (.prestige, 1)),
+                    result: "公文在官府之间优雅地旅行了一个月。老农的沙地还是沙地，倒是多了一纸「已受理」的官印。"
+                )
+            ]
+        ),
+        CourtEvent(
+            id: "travel_8",
+            npcId: "travel",
+            title: "溪畔 · 渔翁对弈",
+            body: "溪边一位渔翁摆着棋盘钓鱼，见陛下驻足，眯眼一笑：「客人，来一局？输了不要钱，赢了——鱼归你。」",
+            choices: [
+                EventChoice(
+                    text: "「来！」",
+                    effects: fx((.health, 3)),
+                    result: "陛下连输三局，心情却出奇地好。渔翁收竿时说：「年轻人，棋如治国，急不得。」——后来这话被记进了《圣训》。"
+                ),
+                EventChoice(
+                    text: "赐御酒一坛，改日再会",
+                    effects: fx((.treasury, -2), (.people, 3)),
+                    result: "渔翁把御酒供在了船头，逢人便说这是「皇帝请客」。那年溪边的鱼，据说都多活了不少日子。"
+                )
+            ]
+        ),
+        CourtEvent(
+            id: "travel_9",
+            npcId: "travel",
+            title: "城郊 · 书院募捐",
+            body: "书院山长率学子迎驾：「陛下，书院想建一座藏书楼，图纸都画好了，就差……一根房梁的钱。」",
+            choices: [
+                EventChoice(
+                    text: "「准，内库出。」",
+                    effects: fx((.treasury, -6), (.people, 3), (.prestige, 4)),
+                    result: "藏书楼落成，学子们把陛下御笔题的字挂上了楼匾。次年科举，本州中举人数翻了一倍。"
+                ),
+                EventChoice(
+                    text: "绕道而行",
+                    effects: fx((.people, -2)),
+                    result: "书院学子连夜写了篇文章《论陛下路过而不入》，传抄京城。陛下看完沉默良久：「写得……确实不错。」"
+                )
+            ]
+        ),
+        CourtEvent(
+            id: "travel_10",
+            npcId: "travel",
+            title: "绣坊 · 偶遇绣娘",
+            body: "绣坊门口，一位绣娘正低头绣一幅《千里江山》，针脚细得像月光。抬头行礼时，连随行太监都看直了眼。",
+            choices: [
+                EventChoice(
+                    text: "「接入宫中吧。」",
+                    effects: fx((.people, -2), (.treasury, -2)),
+                    result: "掌事姑姑连夜赶制宫规教程，嘴里念叨：「又来一位，后宫的房间得重新排了……」绣娘被赐名「绣嫔」，从此后宫多了位绣活最好的主子。"
+                ),
+                EventChoice(
+                    text: "赏银二十两，礼送回家",
+                    effects: fx((.treasury, -3), (.people, 3), (.prestige, 1)),
+                    result: "绣娘回家后绣了一幅《圣驾南巡图》进献宫廷，画上的陛下英明神武，比本人还高半头。"
+                )
+            ]
+        ),
+        CourtEvent(
+            id: "travel_11",
+            npcId: "travel",
+            title: "山道 · 忽闻虎啸",
+            body: "山道转弯处草丛一动，一只吊睛白额大虎拦在路中央。随行卫队齐刷刷挡在陛下身前，陛下却按住了他们的肩膀。",
+            choices: [
+                EventChoice(
+                    text: "「取朕的弓来。」",
+                    effects: fx((.prestige, 6), (.health, -4)),
+                    result: "陛下三箭，箭箭上镐。画师连夜赶绘《御射图》，边军将士听完说书，投军的人都排到了校场外。"
+                ),
+                EventChoice(
+                    text: "「绕道，不与畜生计较。」",
+                    effects: fx((.prestige, -2), (.health, 1)),
+                    result: "御驾稳稳绕行。史官如实记录：「虎大摇大摆，目送圣驾。」陛下看完记录，决定下次还是射它。"
+                )
+            ]
+        ),
+        CourtEvent(
+            id: "travel_12",
+            npcId: "travel",
+            title: "渡口 · 走私的船",
+            body: "渡口夜里灯火通明，几艘船正往岸上搬箱子。水师百户压低声音：「陛下，这批货没交税——要不要……睁只眼闭只眼？」",
+            choices: [
+                EventChoice(
+                    text: "「缉拿！货物充公。」",
+                    effects: fx((.troops, -2), (.treasury, 4), (.prestige, 2)),
+                    result: "水师连夜出动，缴获私货三船。海寇在暗处骂骂咧咧，漕运的商人们却睡了个好觉。"
+                ),
+                EventChoice(
+                    text: "「让朕的人也入个股。」",
+                    effects: fx((.treasury, 6), (.people, -3)),
+                    result: "内库当月多了笔「海贸分红」。渡口当晚格外热闹，只有码头的老渔民摇了摇头。"
+                )
+            ]
+        ),
+        CourtEvent(
+            id: "travel_13",
+            npcId: "travel",
+            title: "街角 · 卖艺的孩子",
+            body: "街角两个孩子翻着跟头卖艺，箱子上的字条写着：「爹病了，卖身葬父……啊不，卖艺救父」。围观的人不少，给钱的没几个。",
+            choices: [
+                EventChoice(
+                    text: "「赎下来，送国子监读书。」",
+                    effects: fx((.treasury, -4), (.people, 5)),
+                    result: "两个孩子进了学堂。多年后，其中一个成了翰林编修，上任第一件事就是回街角修了座粥棚。"
+                ),
+                EventChoice(
+                    text: "赏银十两，让他们回家",
+                    effects: fx((.treasury, -2), (.people, 2)),
+                    result: "孩子们捧着银子千恩万谢地走了。掌事姑姑记了一笔：「陛下今日又心软了，支出：十两。」"
+                )
+            ]
+        ),
+        CourtEvent(
+            id: "travel_14",
+            npcId: "travel",
+            title: "客栈 · 微服夜话",
+            body: "随行建议微服进客栈歇脚。大堂里商旅云集，正聊得火热——从盐价聊到边关，从新税聊到「听说皇帝其实挺帅」。",
+            choices: [
+                EventChoice(
+                    text: "「凑个桌，一起聊。」",
+                    effects: fx((.people, 3), (.health, -2)),
+                    result: "陛下听到了不少真话，也听到了对自己的一顿猛夸与猛骂。离开时留下一锭银子，掌柜的追出门喊：「客官，找您的钱——」"
+                ),
+                EventChoice(
+                    text: "「独占雅间，把菜谱拿来。」",
+                    effects: fx((.prestige, 1), (.people, -2), (.health, 2)),
+                    result: "掌柜的受宠若惊，第二天就把菜单改成了「御膳」，价钱翻了三倍，生意却好得不得了。"
+                )
+            ]
+        )
+    ]
 
     // MARK: - 奏折事件
 

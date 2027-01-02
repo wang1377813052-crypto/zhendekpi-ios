@@ -16,7 +16,7 @@ struct RootView: View {
             #if DEBUG
             // 仅用于云端模拟器冒烟测试：带启动参数 -autostart / -autoevent 时自动进入游戏
             let args = ProcessInfo.processInfo.arguments
-            if game.phase == .menu && args.contains("-autostart") {
+            if game.phase == .menu && (args.contains("-autostart") || args.contains("-autotravel")) {
                 game.startNewGame()
                 game.dismissTutorial()
                 if args.contains("-autoevent") {
@@ -51,6 +51,29 @@ struct RootView: View {
                     }
                     DispatchQueue.main.asyncAfter(deadline: .now() + 3.4) { [weak game] in
                         game?.continueAfterResult()
+                    }
+                }
+                if args.contains("-autoharem") {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak game] in
+                        game?.debugOpenPanel(.harem)
+                    }
+                }
+                if args.contains("-autowar") {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak game] in
+                        game?.debugOpenPanel(.war)
+                    }
+                }
+                if args.contains("-autohealth") {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak game] in
+                        game?.debugOpenPanel(.health)
+                    }
+                }
+                if args.contains("-autotravel") {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak game] in
+                        game?.input.moveVector = CGVector(dx: 0, dy: -1)
+                    }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 9.0) { [weak game] in
+                        game?.input.moveVector = .zero
                     }
                 }
             }

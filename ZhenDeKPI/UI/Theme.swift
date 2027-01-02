@@ -114,6 +114,65 @@ struct PixelImage: View {
     }
 }
 
+/// 面板抬头：印章 + 标题 + 关闭按钮
+struct PanelHeader: View {
+    let sealText: String
+    let title: String
+    let subtitle: String
+    var onClose: () -> Void
+
+    var body: some View {
+        HStack(spacing: 10) {
+            SealTag(text: sealText, size: 30)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(Fonts.title(20))
+                    .foregroundColor(Palette.ink)
+                Text(subtitle)
+                    .font(Fonts.sans(11, weight: .medium))
+                    .foregroundColor(Palette.inkSoft)
+            }
+            Spacer(minLength: 0)
+            Button {
+                onClose()
+            } label: {
+                Image(systemName: "xmark.circle.fill")
+                    .font(.system(size: 24))
+                    .foregroundColor(Palette.inkSoft.opacity(0.7))
+            }
+            .buttonStyle(.plain)
+        }
+    }
+}
+
+/// 面板小动作按钮（带成本说明）
+struct PanelActionButton: View {
+    let title: String
+    let cost: String
+    var tint: Color = Palette.crimson
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 1) {
+                Text(title)
+                    .font(Fonts.sans(12, weight: .bold))
+                    .foregroundColor(tint == Palette.crimson ? Palette.paperLight : Palette.paperLight)
+                Text(cost)
+                    .font(Fonts.sans(9, weight: .medium))
+                    .foregroundColor(Palette.paperLight.opacity(0.85))
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
+            .background(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(tint)
+            )
+        }
+        .buttonStyle(.plain)
+    }
+}
+
 /// 主按钮：朱红实心
 struct CrimsonButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {

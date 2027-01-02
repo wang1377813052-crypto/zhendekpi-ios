@@ -11,11 +11,15 @@ struct EventDialogView: View {
             Color.black.opacity(0.45)
                 .ignoresSafeArea()
 
-            if let event = game.activeEvent, let npc = game.activeNPC {
+            if let event = game.activeEvent {
                 GeometryReader { proxy in
                     ScrollView {
                         VStack(alignment: .leading, spacing: 14) {
-                            header(npc: npc, event: event)
+                            if let npc = game.activeNPC {
+                                header(npc: npc, event: event)
+                            } else {
+                                travelHeader(event)
+                            }
 
                             Rectangle()
                                 .fill(Palette.ink.opacity(0.12))
@@ -69,6 +73,23 @@ struct EventDialogView: View {
                         .font(Fonts.sans(11, weight: .medium))
                         .foregroundColor(Palette.inkSoft)
                 }
+                Text(event.title)
+                    .font(Fonts.title(21))
+                    .foregroundColor(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+    }
+
+    /// 巡游奇遇抬头（无 NPC 头像）
+    private func travelHeader(_ event: CourtEvent) -> some View {
+        HStack(spacing: 10) {
+            SealTag(text: "奇", size: 34)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("巡游途中 · 天高皇帝远")
+                    .font(Fonts.sans(11, weight: .medium))
+                    .foregroundColor(Palette.inkSoft)
                 Text(event.title)
                     .font(Fonts.title(21))
                     .foregroundColor(Palette.ink)

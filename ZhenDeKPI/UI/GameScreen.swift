@@ -1,7 +1,7 @@
 import SwiftUI
 import SpriteKit
 
-/// 游戏主界面：SpriteKit 皇城场景 + 顶部 KPI HUD + 摇杆 + 各类弹层。
+/// 游戏主界面：SpriteKit 皇城场景 + 顶部 HUD（KPI/精力/面板入口）+ 摇杆 + 各类弹层。
 struct GameScreen: View {
     @ObservedObject var game: GameState
     @State private var showQuitConfirm = false
@@ -17,7 +17,7 @@ struct GameScreen: View {
 
             toastLayer
 
-            if game.phase == .playing && !game.showTutorial {
+            if game.phase == .playing && !game.showTutorial && game.activePanel == nil {
                 controlLayer
             }
 
@@ -25,6 +25,9 @@ struct GameScreen: View {
         }
         .animation(.easeOut(duration: 0.22), value: game.phase)
         .animation(.easeOut(duration: 0.2), value: game.showTutorial)
+        .sheet(isPresented: panelBinding) {
+            panelContent
+        }
         .confirmationDialog(
             "要退朝回主菜单吗？本月进度不会保留。",
             isPresented: $showQuitConfirm,
@@ -37,6 +40,31 @@ struct GameScreen: View {
         }
     }
 
+    private var panelBinding: Binding<Bool> {
+        Binding(
+            get: { game.activePanel != nil },
+            set: { newValue in
+                if !newValue {
+                    game.closePanel()
+                }
+            }
+        )
+    }
+
+    @ViewBuilder
+    private var panelContent: some View {
+        if let kind = game.activePanel {
+            switch kind {
+            case .harem:
+                HaremView(game: game)
+            case .war:
+                WarView(game: game)
+            case .health:
+                HealthView(game: game)
+            }
+        }
+    }
+
     // MARK: - 顶部渐变
 
     private var topVignette: some View {
@@ -46,7 +74,7 @@ struct GameScreen: View {
                 startPoint: .top,
                 endPoint: .bottom
             )
-            .frame(height: 150)
+            .frame(height: 170)
             Spacer()
         }
         .ignoresSafeArea()
@@ -56,9 +84,10 @@ struct GameScreen: View {
     // MARK: - 顶部 HUD
 
     private var hudLayer: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 6) {
             topBar
             kpiRow
+            statusRow
             Spacer()
         }
         .padding(.horizontal, 10)
@@ -67,41 +96,30 @@ struct GameScreen: View {
 
     private var topBar: some View {
         HStack(spacing: 8) {
-            HStack(spacing: 6) {
-                Image(systemName: "calendar")
-                    .font(.system(size: 12, weight: .bold))
+            HStack(spacing: 5) {
+                Image(systemName: "location.fill")
+                    .font(.system(size: 10, weight: .bold))
                     .foregroundColor(Palette.crimson)
-                Text("第 \(game.month) 月")
-                    .font(Fonts.song(15))
+                Text(game.locationName)
+                    .font(Fonts.song(14))
                     .foregroundColor(Palette.ink)
+                    .lineLimit(1)
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, 10)
             .padding(.vertical, 7)
             .background(Capsule().fill(Palette.paper.opacity(0.96)))
             .overlay(Capsule().strokeBorder(Palette.ink.opacity(0.15), lineWidth: 1))
 
-            HStack(spacing: 8) {
-                Text("奏折 \(game.day)/\(game.daysPerTerm)")
-                    .font(Fonts.sans(12, weight: .bold))
-                    .monospacedDigit()
+            HStack(spacing: 5) {
+                Text("第\(game.month)月")
+                    .font(Fonts.song(13))
                     .foregroundColor(Palette.ink)
-                GeometryReader { geo in
-                    ZStack(alignment: .leading) {
-                        Capsule()
-                            .fill(Palette.ink.opacity(0.15))
-                        Capsule()
-                            .fill(Palette.crimson)
-                            .frame(
-                                width: max(
-                                    4,
-                                    geo.size.width * CGFloat(min(game.day, game.daysPerTerm)) / CGFloat(game.daysPerTerm)
-                                )
-                            )
-                    }
-                }
-                .frame(width: 52, height: 6)
+                Text("折\(game.day)/\(game.daysPerTerm)")
+                    .font(Fonts.sans(11, weight: .bold))
+                    .monospacedDigit()
+                    .foregroundColor(Palette.inkSoft)
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, 10)
             .padding(.vertical, 7)
             .background(Capsule().fill(Palette.paper.opacity(0.96)))
             .overlay(Capsule().strokeBorder(Palette.ink.opacity(0.15), lineWidth: 1))
@@ -122,11 +140,78 @@ struct GameScreen: View {
     }
 
     private var kpiRow: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 5) {
             ForEach(KPIStat.allCases) { stat in
                 StatBadgeView(stat: stat, value: game.stats[stat])
             }
         }
+    }
+
+    private var statusRow: some View {
+        HStack(spacing: 8) {
+            HStack(spacing: 6) {
+                Text("精力")
+                    .font(Fonts.sans(10, weight: .bold))
+                    .foregroundColor(Palette.ink)
+                GeometryReader { geo in
+                    ZStack(alignment: .leading) {
+                        Capsule()
+                            .fill(Palette.ink.opacity(0.15))
+                        Capsule()
+                            .fill(game.stamina >= 30 ? Palette.gold : Palette.crimson)
+                            .frame(width: max(6, geo.size.width * CGFloat(min(max(game.stamina, 0), 100)) / 100.0))
+                    }
+                }
+                .frame(width: 74, height: 6)
+                Text("\(game.stamina)")
+                    .font(Fonts.rounded(11))
+                    .monospacedDigit()
+                    .foregroundColor(Palette.ink)
+                if game.ailment != .healthy {
+                    Text(game.ailment.title)
+                        .font(Fonts.sans(10, weight: .bold))
+                        .foregroundColor(Palette.crimson)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 3)
+                        .background(Capsule().fill(Palette.paper.opacity(0.95)))
+                        .overlay(Capsule().strokeBorder(Palette.crimson.opacity(0.4), lineWidth: 1))
+                }
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Palette.paper.opacity(0.94)))
+            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Palette.ink.opacity(0.14), lineWidth: 1))
+
+            Spacer(minLength: 0)
+
+            panelButton(.harem)
+            panelButton(.war)
+            panelButton(.health)
+        }
+    }
+
+    private func panelButton(_ kind: PanelKind) -> some View {
+        Button {
+            game.openPanel(kind)
+        } label: {
+            VStack(spacing: 1) {
+                Image(systemName: kind.iconName)
+                    .font(.system(size: 13, weight: .bold))
+                Text(kind.title)
+                    .font(Fonts.sans(9, weight: .bold))
+            }
+            .foregroundColor(Palette.paperLight)
+            .frame(width: 46, height: 40)
+            .background(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(Palette.crimson.opacity(0.94))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(Palette.gold.opacity(0.65), lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Toast
@@ -141,7 +226,7 @@ struct GameScreen: View {
                     .padding(.horizontal, 16)
                     .padding(.vertical, 10)
                     .background(Capsule().fill(Palette.ink.opacity(0.90)))
-                    .padding(.top, 118)
+                    .padding(.top, 128)
                     .padding(.horizontal, 24)
                     .transition(.opacity.combined(with: .move(edge: .top)))
             }
@@ -249,10 +334,10 @@ struct StatBadgeView: View {
         VStack(spacing: 3) {
             HStack(spacing: 3) {
                 Image(systemName: stat.iconName)
-                    .font(.system(size: 11, weight: .bold))
+                    .font(.system(size: 10, weight: .bold))
                     .foregroundColor(stat.tint)
                 Text("\(value)")
-                    .font(Fonts.rounded(15))
+                    .font(Fonts.rounded(14))
                     .monospacedDigit()
                     .foregroundColor(Palette.ink)
             }
@@ -270,8 +355,8 @@ struct StatBadgeView: View {
                 .font(Fonts.sans(10, weight: .semibold))
                 .foregroundColor(Palette.inkSoft)
         }
-        .padding(.horizontal, 6)
-        .padding(.vertical, 6)
+        .padding(.horizontal, 4)
+        .padding(.vertical, 5)
         .frame(maxWidth: .infinity)
         .background(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
