@@ -19,12 +19,13 @@ struct MapZoneSpec {
     let rect: CGRect
 }
 
-struct CampaignDotSpec {
+struct CampaignDotSpec: Identifiable {
     let name: String
     let x: CGFloat
     let y: CGFloat
     let power: String
     let order: Int
+    var id: String { name }
 }
 
 enum WorldMapData {
