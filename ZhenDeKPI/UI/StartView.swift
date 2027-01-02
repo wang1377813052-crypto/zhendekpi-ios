@@ -33,18 +33,19 @@ struct StartView: View {
                     }
                     .buttonStyle(PaperButtonStyle())
                 }
-                .frame(maxWidth: 380)
-                .padding(.horizontal, 30)
+                .frame(maxWidth: 360)
 
                 Text("v3.0 国风重制 · 开源古风像素素材 · OFL 书法字体 · 六部奏折 / 巡游奇遇 / 征战 / 后宫 / 龙体")
-                    .font(Fonts.sans(10))
-                    .foregroundColor(Palette.paperLight.opacity(0.82))
+                    .font(Fonts.sans(11))
+                    .foregroundColor(Palette.paperLight.opacity(0.85))
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal, 26)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 6)
                     .padding(.top, 12)
                     .padding(.bottom, 10)
             }
-            .frame(maxWidth: 560)
+            .padding(.horizontal, 26)
+            .frame(maxWidth: 480)
 
             if showRules {
                 Color.black.opacity(0.55)
@@ -127,13 +128,13 @@ struct StartView: View {
 
     private var showcase: some View {
         VStack(spacing: 0) {
-            HStack(alignment: .bottom, spacing: 4) {
-                PixelImage(name: "taifu_down_0", height: 78)
-                PixelImage(name: "wujiang_down_0", height: 78)
-                PixelImage(name: "player_down_0", height: 104)
+            HStack(alignment: .bottom, spacing: 3) {
+                PixelImage(name: "taifu_down_0", height: 62)
+                PixelImage(name: "wujiang_down_0", height: 62)
+                PixelImage(name: "player_down_0", height: 86)
                     .shadow(color: Palette.goldBright.opacity(0.55), radius: 10, x: 0, y: 0)
-                PixelImage(name: "gufei_down_0", height: 78)
-                PixelImage(name: "gongzhu_down_0", height: 78)
+                PixelImage(name: "gufei_down_0", height: 62)
+                PixelImage(name: "gongzhu_down_0", height: 62)
             }
             .padding(.bottom, 2)
             LinearGradient(
@@ -141,7 +142,7 @@ struct StartView: View {
                 startPoint: .leading,
                 endPoint: .trailing
             )
-            .frame(width: 300, height: 2)
+            .frame(width: 280, height: 2)
             .padding(.top, 2)
         }
         .padding(.vertical, 4)
@@ -156,7 +157,6 @@ struct StartView: View {
             featureChip(icon: "heart.fill", text: "后宫子嗣")
             featureChip(icon: "star.fill", text: "月考 S~D")
         }
-        .padding(.horizontal, 14)
     }
 
     private func featureChip(icon: String, text: String) -> some View {

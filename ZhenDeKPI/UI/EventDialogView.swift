@@ -47,13 +47,12 @@ struct EventDialogView: View {
                             }
                         }
                         .paperCard(padding: 26)
-                        .frame(maxWidth: 560)
-                        .frame(maxWidth: .infinity)
-                        .padding(.horizontal, 14)
+                        .frame(width: min(proxy.size.width - 28, 560))
                         .padding(.top, 128)
                         .padding(.bottom, 24)
-                        .frame(minHeight: proxy.size.height, alignment: .center)
+                        .frame(width: proxy.size.width, minHeight: proxy.size.height, alignment: .center)
                     }
+                    .frame(width: proxy.size.width, height: proxy.size.height)
                 }
             }
         }

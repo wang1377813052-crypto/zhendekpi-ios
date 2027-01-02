@@ -118,7 +118,7 @@ struct HealthView: View {
     private var tipsCard: some View {
         HStack(alignment: .top, spacing: 9) {
             SealTag(text: "嘱", size: 26)
-            Text("批折、侍寝、征战、巡游都会消耗精力；精力见底会积劳成乏，奏折效果打七折。每月休整可回复精力，风寒需诊治或静养痊愈。")
+            Text("批折、侍寝、征战、巡游都会消耗精力；精力见底会积劳成乏，奏折效果打七折。每月休整可恢复精力，风寒需诊治或静养痊愈。")
                 .font(Fonts.body(14.5))
                 .foregroundColor(Palette.ink)
                 .lineSpacing(4)

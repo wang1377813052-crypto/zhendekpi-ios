@@ -149,7 +149,7 @@ enum EventLibrary {
         EnemyPower(id: "haikou", name: "海寇", style: "犯我海疆，劫掠漕运", strength: 30, states: 3, hostility: 58)
     ]
 
-    static let princeNames: [String] = ["承稷", "承煜", "承熙", "承衍", "承祐", "承澜", "承烨", "承昊", "承湛", "承翊"]
+    static let princeNames: [String] = ["承稷", "承煜", "承熙", "承衍", "承佑", "承澜", "承烨", "承昊", "承湛", "承翊"]
     static let princessNames: [String] = ["乐瑶", "乐安", "乐宁", "乐仪", "乐淳", "乐宜", "乐珩", "乐姝"]
 
     // MARK: - 巡游奇遇
@@ -182,7 +182,7 @@ enum EventLibrary {
                 EventChoice(
                     text: "「开粥棚，再安排进附近州县安置。」",
                     effects: fx((.treasury, -5), (.people, 6)),
-                    result: "粥棚从官道排到了城门口。有位老汉捧着粥碗哭了：「这辈子头一回，皇帝的粥是热的。」"
+                    result: "粥棚从官道排到了城门口。有位老汉捧着粥碗哭了：「这辈子头一遭，皇帝的粥是热的。」"
                 ),
                 EventChoice(
                     text: "快马绕行，别耽误行程",
@@ -241,7 +241,7 @@ enum EventLibrary {
                 EventChoice(
                     text: "放走，再赠盘缠二十两",
                     effects: fx((.people, 2), (.treasury, -3), (.prestige, -2)),
-                    result: "细作回国后逢人就夸天朝仁德。北狄可汗更气了：「孤要的是布防图，不是他的游记！」"
+                    result: "细作归国后逢人就夸天朝仁德。北狄可汗更气了：「孤要的是布防图，不是他的游记！」"
                 )
             ]
         ),
@@ -329,9 +329,9 @@ enum EventLibrary {
                     result: "掌事姑姑连夜赶制宫规教程，嘴里念叨：「又来一位，后宫的房间得重新排了……」绣娘被赐名「绣嫔」，从此后宫多了位绣活最好的主子。"
                 ),
                 EventChoice(
-                    text: "赏银二十两，礼送回家",
+                    text: "赏银二十两，礼送归家",
                     effects: fx((.treasury, -3), (.people, 3), (.prestige, 1)),
-                    result: "绣娘回家后绣了一幅《圣驾南巡图》进献宫廷，画上的陛下英明神武，比本人还高半头。"
+                    result: "绣娘归家后绣了一幅《圣驾南巡图》进献宫廷，画上的陛下英明神武，比本人还高半头。"
                 )
             ]
         ),
@@ -380,10 +380,10 @@ enum EventLibrary {
                 EventChoice(
                     text: "「赎下来，送国子监读书。」",
                     effects: fx((.treasury, -4), (.people, 5)),
-                    result: "两个孩子进了学堂。多年后，其中一个成了翰林编修，上任第一件事就是回街角修了座粥棚。"
+                    result: "两个孩子进了学堂。多年后，其中一个成了翰林编修，上任第一件事就是在街角修了座粥棚。"
                 ),
                 EventChoice(
-                    text: "赏银十两，让他们回家",
+                    text: "赏银十两，让他们归家",
                     effects: fx((.treasury, -2), (.people, 2)),
                     result: "孩子们捧着银子千恩万谢地走了。掌事姑姑记了一笔：「陛下今日又心软了，支出：十两。」"
                 )
@@ -434,7 +434,7 @@ enum EventLibrary {
                     EventChoice(
                         text: "「不签。祖制不可改！」",
                         effects: fx((.prestige, -4), (.health, 4), (.treasury, -3)),
-                        result: "考核表原封退回。可太后听说后，从慈宁宫送来一张手写的评分卡，还画了个大大的问号。"
+                        result: "考核表原封退还。可太后听说后，从慈宁宫送来一张手写的评分卡，还画了个大大的问号。"
                     )
                 ]
             ),
@@ -442,12 +442,12 @@ enum EventLibrary {
                 id: "taifu_2",
                 npcId: "taifu",
                 title: "御史台集体请辞",
-                body: "王太傅长叹：「御史们说，如今弹劾官员要先算『投入产出比』，写三万字奏章不如做三页图表。昨日老御史气哭了，说干了一辈子言官，头一回被要求做『PPT』。」",
+                body: "王太傅长叹：「御史们说，如今弹劾官员要先算『投入产出比』，写三万字奏章不如做三页图表。昨日老御史气哭了，说干了一辈子言官，头一遭被要求做『PPT』。」",
                 choices: [
                     EventChoice(
                         text: "安抚老臣，恢复传统奏章",
                         effects: fx((.prestige, 5), (.treasury, -4), (.people, 3)),
-                        result: "御史们含泪收起了刚学的图表模板，改回蝇头小楷。奏章像雪花一样飞回御案——倍感亲切，就是有点费蜡烛。"
+                        result: "御史们含泪收起了刚学的图表模板，改抄蝇头小楷。奏章像雪花一样飞向御案——倍感亲切，就是有点费蜡烛。"
                     ),
                     EventChoice(
                         text: "「让老御史学做 PPT，潮流不可逆。」",
@@ -497,7 +497,7 @@ enum EventLibrary {
                     EventChoice(
                         text: "加征「皇家体面税」",
                         effects: fx((.treasury, 10), (.people, -7)),
-                        result: "税吏们精神抖擞地上了街。百姓们看着新税单，头一回发现原来皇家体面这么贵。"
+                        result: "税吏们精神抖擞地上了街。百姓们看着新税单，头一遭发现原来皇家体面这么贵。"
                     ),
                     EventChoice(
                         text: "宫里开销砍三成，从朕的御膳减起",
@@ -520,7 +520,7 @@ enum EventLibrary {
                     EventChoice(
                         text: "先发一半，剩下的打欠条",
                         effects: fx((.treasury, 3), (.prestige, -4), (.people, 1)),
-                        result: "官员们拿着盖了玉玺的欠条面面相觑。礼部尚书小声嘀咕：「头一回见朝廷给臣子打白条。」"
+                        result: "官员们拿着盖了玉玺的欠条面面相觑。礼部尚书小声嘀咕：「头一遭见朝廷给臣子打白条。」"
                     ),
                     EventChoice(
                         text: "拿内库珍宝抵俸禄",
@@ -564,13 +564,13 @@ enum EventLibrary {
             CourtEvent(
                 id: "nong_1",
                 npcId: "nong",
-                title: "粮价又双叒涨了",
+                title: "粮价一涨再涨",
                 body: "赵老农搓着手：「陛下，今年雨水太勤，粮价涨得比韭菜还快。街坊们都说，再涨下去，连窝头都要按个卖了。」",
                 choices: [
                     EventChoice(
                         text: "开官仓平抑粮价",
                         effects: fx((.people, 7), (.treasury, -6)),
-                        result: "官仓一开，粮价应声回落。赵老农捧着新买的米，头一回觉得陛下的背影这么亲切。"
+                        result: "官仓一开，粮价应声回落。赵老农捧着新买的米，头一遭觉得陛下的背影这么亲切。"
                     ),
                     EventChoice(
                         text: "发「购粮券」，鼓励大家买粮",
@@ -578,9 +578,9 @@ enum EventLibrary {
                         result: "米店门口贴满了花花绿绿的券，百姓乐呵呵地排队。就是有细心的人发现：券的面额，刚好比涨价少一文。"
                     ),
                     EventChoice(
-                        text: "让市场自己调节，粮价会回落的",
+                        text: "让市场自己调节，粮价自会降下来",
                         effects: fx((.people, -7), (.treasury, 2), (.health, 3)),
-                        result: "赵老农在米店门口站了一下午，最后叹了口气回了家。当晚，陛下收到三封匿名上书——字迹各不相同，骂人的话倒是一模一样。"
+                        result: "赵老农在米店门口站了一下午，最后叹了口气，独自归家。当晚，陛下收到三封匿名上书——字迹各不相同，骂人的话倒是一模一样。"
                     )
                 ]
             ),
@@ -593,7 +593,7 @@ enum EventLibrary {
                     EventChoice(
                         text: "批预算，修一座气派的石桥",
                         effects: fx((.people, 6), (.treasury, -8), (.prestige, 3)),
-                        result: "石桥落成那天，赵老农被请去剪彩。他摸着桥栏感叹：「我这辈子，头一回摸到这么滑溜的石头。」"
+                        result: "石桥落成那天，赵老农被请去剪彩。他摸着桥栏感叹：「我这辈子，头一遭摸到这么滑溜的石头。」"
                     ),
                     EventChoice(
                         text: "让百姓集资，官府出个名号",
@@ -626,7 +626,7 @@ enum EventLibrary {
                     EventChoice(
                         text: "用「米价、笑声、炊烟」三项考核地方官",
                         effects: fx((.people, 5), (.prestige, 4), (.treasury, -4)),
-                        result: "各地县令连夜学起了「听炊烟、访笑声」。有位县令为了凑高分，跑到田埂上给农夫讲笑话——结果被灌了三碗米酒抬了回去。"
+                        result: "各地县令连夜学起了「听炊烟、访笑声」。有位县令为了凑高分，跑到田埂上给农夫讲笑话——结果被灌了三碗米酒，最后是被人抬着离场的。"
                     )
                 ]
             )
@@ -648,7 +648,7 @@ enum EventLibrary {
                     EventChoice(
                         text: "先让太医令验一验",
                         effects: fx((.health, 4), (.prestige, -2), (.treasury, -1)),
-                        result: "太医令验完丹后脸色铁青，默默把药丸锁进了柜子，回头就给陛下开了一副「多喝热水、早睡早起」的方子。"
+                        result: "太医令验完丹后脸色铁青，默默把药丸锁进了柜子，转头就给陛下开了一副「多喝热水、早睡早起」的方子。"
                     ),
                     EventChoice(
                         text: "「朕的龙体朕清楚，国师先管好星象。」",
@@ -716,7 +716,7 @@ enum EventLibrary {
                     EventChoice(
                         text: "「办！皇家体面不能丢。」",
                         effects: fx((.prestige, 6), (.treasury, -7), (.people, 1)),
-                        result: "赏花宴极尽风雅，夫人们回去后纷纷效仿。只有户部尚书看着账本，手抖得连算盘珠子都拨不利索了。"
+                        result: "赏花宴极尽风雅，夫人们归府后纷纷效仿。只有户部尚书看着账本，手抖得连算盘珠子都拨不利索了。"
                     ),
                     EventChoice(
                         text: "「办，但一切从简，省下的银子修御花园的路。」",
@@ -845,7 +845,7 @@ enum EventLibrary {
                     EventChoice(
                         text: "让边关自筹一部分",
                         effects: fx((.treasury, 4), (.prestige, -4), (.people, -5)),
-                        result: "守将回信只有八个字：「臣，尽力。陛下，保重。」陛下看了很久，把信折好，压在了奏折堆的最上面。"
+                        result: "守将复信只有八个字：「臣，尽力。陛下，保重。」陛下看了很久，把信折好，压在了奏折堆的最上面。"
                     )
                 ]
             )

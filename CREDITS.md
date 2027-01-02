@@ -31,14 +31,14 @@ v3.0 起全部美术与字体均改用开源国风素材；v2 的 Ninja Adventur
 - 作者：willYEE
 - 页面：https://willyee.itch.io/xuanhuan-mood-art
 - 许可：CC0 1.0 Universal（公有领域）；作者说明为 AI（Krea 2）生成并人工挑选
-- 工程内使用（1920×1080 原图缩放为 1600×900 JPEG）：
-  - `bg_title.jpg`（04 Celestial Palace）开始页
-  - `bg_harem.jpg`（22 Peach Blossom Stream）后宫面板
-  - `bg_war.jpg`（20 Blood Moon Battlefield）征战面板
-  - `bg_health.jpg`（21 Herb Valley）太医院面板
-  - `bg_assess.jpg`（17 Star Platform）月度考核
-  - `bg_over.jpg`（24 Shattered Sky）退位结局
-  - `ev_01.jpg` ~ `ev_08.jpg`（07 Immortal Gate、05 Lotus Lake、12 Moonlit Bamboo、23 Star River Boat、01 Sword Flight、09 Floating Isles、06 Bronze Gate、03 Dragon in the Clouds）奏折 / 巡游奇遇横幅
+- 工程内使用（1920×1080 原图缩放为 1600×900 / 1280×720 PNG）：
+  - `bg_title.png`（04 Celestial Palace）开始页
+  - `bg_harem.png`（22 Peach Blossom Stream）后宫面板
+  - `bg_war.png`（20 Blood Moon Battlefield）征战面板
+  - `bg_health.png`（21 Herb Valley）太医院面板
+  - `bg_assess.png`（17 Star Platform）月度考核
+  - `bg_over.png`（24 Shattered Sky）退位结局
+  - `ev_01.png` ~ `ev_08.png`（07 Immortal Gate、05 Lotus Lake、12 Moonlit Bamboo、23 Star River Boat、01 Sword Flight、09 Floating Isles、06 Bronze Gate、03 Dragon in the Clouds）奏折 / 巡游奇遇横幅
 
 ## 5. 字体（SIL Open Font License 1.1）
 

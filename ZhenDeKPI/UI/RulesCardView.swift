@@ -55,12 +55,11 @@ struct RulesCardView: View {
                         .padding(.top, 4)
                 }
                 .paperCard(padding: 26)
-                .frame(maxWidth: 540)
-                .frame(maxWidth: .infinity)
-                .padding(.horizontal, 18)
+                .frame(width: min(proxy.size.width - 32, 540))
                 .padding(.vertical, 24)
-                .frame(minHeight: proxy.size.height, alignment: .center)
+                .frame(width: proxy.size.width, minHeight: proxy.size.height, alignment: .center)
             }
+            .frame(width: proxy.size.width, height: proxy.size.height)
         }
     }
 }
