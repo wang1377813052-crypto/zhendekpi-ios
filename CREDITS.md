@@ -25,7 +25,20 @@
 | 角色帧 `gongzhu_*`、`face_gongzhu.png` | `Actor/Characters/Princess/` | 长公主 |
 | 角色帧 `wujiang_*`、`face_wujiang.png` | `Actor/Characters/FighterWhite/` | 铁柱 |
 | `shadow.png` | `Actor/Characters/Shadow.png` | 脚下影子 |
-| `Assets.xcassets/AppIcon.appiconset/AppIcon.png` | 由上述建筑、人物、花树、牌坊素材放大拼合 | 应用图标 |
+| 角色帧 `taiyi_*`、`face_taiyi.png` | `Actor/Characters/Master/` | 太医令 |
+| 角色帧 `gufei_*`、`face_gufei.png` | `Actor/Characters/Woman/` | 贵妃·苏氏 |
+| 角色帧 `shufei_*`、`face_shufei.png` | `Actor/Characters/Villager2/` | 淑妃·柳氏 |
+| 角色帧 `wanpin_*`、`face_wanpin.png` | `Actor/Characters/Villager4/` | 婉嫔·陈氏 |
+| 角色帧 `gugu_*`、`face_gugu.png` | `Actor/Characters/OldWoman/` | 掌事姑姑 |
+| 角色帧 `yicheng_*`、`face_yicheng.png` | `Actor/Characters/OldMan3/` | 老驿丞 |
+| `camp_hut.png`、`forge.png`、`lantern_stone.png`、`cookset.png`、`stall_wood.png`、`stall_green.png` | `Backgrounds/Tilesets/TilesetHouse.png` | 军帐/驿站、丹炉、石灯笼、灶台、集市摊位（裁切清理） |
+| `cart_a.png`、`cart_b.png`、`banner_rack.png`、`cabinet.png`、`bridge_rail.png` | `Backgrounds/Tilesets/TilesetElement.png` | 矿车、旗架、药柜、桥栏 |
+| `flower_rose.png`、`flower_sand.png`、`flower_stone.png` | `Backgrounds/Tilesets/TilesetFloorDetail.png` | 花丛点缀 |
+| `water_plain.png`、`water_deep.png`、`water_shore.png`、`sand.png` | `Backgrounds/Tilesets/TilesetWater.png` | 水面/沙滩图块（make_map 拼接河海） |
+| `boat.png` | `Backgrounds/Vehicles/Boat.png` | 渡口小船 |
+| `ui_paper.png`、`ui_title_bg.png` | 由 `Tools/` 脚本程序化生成 | 宣纸纹理、水墨山水开始页（非素材包内容） |
+| `Assets.xcassets/AppIcon.appiconset/AppIcon.png` | 由上述建筑、人物、花树、牌坊素材与水墨背景拼合 | 应用图标 |
+| `map_campaign.png` | 程序化绘制（宣纸底+势力色块+州点+罗盘） | 征战面板的「天下舆图」 |
 
 ### 许可文本
 

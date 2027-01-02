@@ -5,9 +5,7 @@ struct HaremView: View {
     @ObservedObject var game: GameState
 
     var body: some View {
-        ZStack {
-            panelBackground
-            ScrollView {
+        ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     PanelHeader(
                         sealText: "宫",
@@ -35,7 +33,7 @@ struct HaremView: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 16)
             }
-        }
+            .background(panelBackground)
     }
 
     // MARK: - 底材

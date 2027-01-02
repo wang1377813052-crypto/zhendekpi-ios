@@ -8,9 +8,7 @@ struct WarView: View {
     @State private var supply: Double = 8
 
     var body: some View {
-        ZStack {
-            panelBackground
-            ScrollView {
+        ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     PanelHeader(
                         sealText: "兵",
@@ -44,13 +42,13 @@ struct WarView: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 16)
             }
-        }
-        .onAppear {
-            if let first = game.enemies.first(where: { !$0.defeated })?.id {
-                selectedEnemyId = first
+            .background(panelBackground)
+            .onAppear {
+                if let first = game.enemies.first(where: { !$0.defeated })?.id {
+                    selectedEnemyId = first
+                }
             }
         }
-    }
 
     // MARK: - 底材
 
@@ -80,9 +78,12 @@ struct WarView: View {
     // MARK: - 舆图
 
     private var enemySummary: String {
-        game.enemies
-            .map { "\($0.name) \($0.defeated ? "已灭" : "\($0.states)州")" }
-            .joined(separator: " · ")
+        var parts: [String] = []
+        for enemy in game.enemies {
+            let state = enemy.defeated ? "已灭" : String(enemy.states) + "州"
+            parts.append(enemy.name + " " + state)
+        }
+        return parts.joined(separator: " · ")
     }
 
     private var mapCard: some View {
