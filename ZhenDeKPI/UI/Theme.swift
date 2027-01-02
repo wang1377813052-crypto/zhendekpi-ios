@@ -390,27 +390,58 @@ struct PaperButtonStyle: ButtonStyle {
     }
 }
 
-/// 全屏仙侠插画底图 + 暗角
+/// 全屏仙侠插画底图 + 暗角（GeometryReader + frame/clipped 保证不撑大上层布局）
 struct IllustrationBg: View {
     let name: String
     var dim: Double = 0.28
 
     var body: some View {
-        ZStack {
+        GeometryReader { geo in
             bundleImage(name)
                 .resizable()
                 .scaledToFill()
-                .ignoresSafeArea()
-            LinearGradient(
-                colors: [
-                    Color.black.opacity(dim + 0.10),
-                    Color.black.opacity(dim),
-                    Palette.night.opacity(dim + 0.22)
-                ],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .ignoresSafeArea()
+                .frame(width: geo.size.width, height: geo.size.height)
+                .clipped()
+                .overlay(
+                    LinearGradient(
+                        colors: [
+                            Color.black.opacity(dim + 0.10),
+                            Color.black.opacity(dim),
+                            Palette.night.opacity(dim + 0.22)
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
         }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+    }
+}
+
+/// 顶部横幅插画（同样约束在给定高度内，不撑大布局）
+struct BannerIllustration: View {
+    let name: String
+    var height: CGFloat = 230
+
+    var body: some View {
+        GeometryReader { geo in
+            bundleImage(name)
+                .resizable()
+                .scaledToFill()
+                .frame(width: geo.size.width, height: geo.size.height)
+                .clipped()
+                .overlay(
+                    LinearGradient(
+                        colors: [Color.black.opacity(0.38), Color.clear, Color.black.opacity(0.82)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+        }
+        .frame(height: height)
+        .frame(maxWidth: .infinity)
+        .ignoresSafeArea(edges: .top)
+        .allowsHitTesting(false)
     }
 }

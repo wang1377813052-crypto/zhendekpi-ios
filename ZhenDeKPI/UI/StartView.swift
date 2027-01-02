@@ -63,21 +63,19 @@ struct StartView: View {
 
     private var background: some View {
         ZStack {
-            bundleImage("bg_title")
-                .resizable()
-                .scaledToFill()
-                .ignoresSafeArea()
+            IllustrationBg(name: "bg_title", dim: 0.10)
             LinearGradient(
                 colors: [
-                    Color.black.opacity(0.42),
+                    Color.black.opacity(0.44),
                     Color.black.opacity(0.06),
-                    Color.black.opacity(0.10),
-                    Color.black.opacity(0.72)
+                    Color.black.opacity(0.08),
+                    Color.black.opacity(0.62)
                 ],
                 startPoint: .top,
                 endPoint: .bottom
             )
             .ignoresSafeArea()
+            .allowsHitTesting(false)
         }
     }
 
@@ -151,7 +149,7 @@ struct StartView: View {
     // MARK: - 玩法特色
 
     private var featureRow: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 4) {
             featureChip(icon: "figure.walk", text: "巡游遇奇事")
             featureChip(icon: "shield.lefthalf.filled", text: "征战四方")
             featureChip(icon: "heart.fill", text: "后宫子嗣")
@@ -160,17 +158,17 @@ struct StartView: View {
     }
 
     private func featureChip(icon: String, text: String) -> some View {
-        HStack(spacing: 5) {
+        HStack(spacing: 4) {
             Image(systemName: icon)
-                .font(.system(size: 11, weight: .bold))
+                .font(.system(size: 10, weight: .bold))
                 .foregroundColor(Palette.goldBright)
             Text(text)
-                .font(Fonts.sans(12))
+                .font(Fonts.sans(11.5))
                 .foregroundColor(Palette.paperLight)
                 .lineLimit(1)
-                .minimumScaleFactor(0.75)
+                .minimumScaleFactor(0.72)
         }
-        .padding(.horizontal, 9)
+        .padding(.horizontal, 7)
         .padding(.vertical, 8)
         .background(
             RoundedRectangle(cornerRadius: 12, style: .continuous)

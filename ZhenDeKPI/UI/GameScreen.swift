@@ -29,7 +29,7 @@ struct GameScreen: View {
             panelContent
         }
         .confirmationDialog(
-            "要退朝返回主菜单吗？本月进度不会保留。",
+            "要退朝吗？本月进度不会保留。",
             isPresented: $showQuitConfirm,
             titleVisibility: .visible
         ) {

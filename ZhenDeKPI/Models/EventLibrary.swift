@@ -570,7 +570,7 @@ enum EventLibrary {
                     EventChoice(
                         text: "开官仓平抑粮价",
                         effects: fx((.people, 7), (.treasury, -6)),
-                        result: "官仓一开，粮价应声回落。赵老农捧着新买的米，头一遭觉得陛下的背影这么亲切。"
+                        result: "官仓一开，粮价应声下跌。赵老农捧着新买的米，头一遭觉得陛下的背影这么亲切。"
                     ),
                     EventChoice(
                         text: "发「购粮券」，鼓励大家买粮",

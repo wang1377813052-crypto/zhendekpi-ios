@@ -16,7 +16,6 @@ struct EventDialogView: View {
                     banner(event)
                     Spacer(minLength: 0)
                 }
-                .ignoresSafeArea()
 
                 GeometryReader { proxy in
                     ScrollView {
@@ -64,20 +63,7 @@ struct EventDialogView: View {
     private func banner(_ event: CourtEvent) -> some View {
         let sum = event.id.unicodeScalars.reduce(0) { $0 + Int($1.value) }
         let name = "ev_0\((sum % 8) + 1)"
-        return ZStack(alignment: .bottom) {
-            bundleImage(name)
-                .resizable()
-                .scaledToFill()
-                .frame(height: 230)
-                .frame(maxWidth: .infinity)
-                .clipped()
-            LinearGradient(
-                colors: [Color.black.opacity(0.35), Color.clear, Color.black.opacity(0.85)],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .frame(height: 230)
-        }
+        return BannerIllustration(name: name, height: 236)
     }
 
     // MARK: - 抬头

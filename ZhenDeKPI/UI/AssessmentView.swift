@@ -37,7 +37,7 @@ struct AssessmentView: View {
                         .buttonStyle(CrimsonButtonStyle())
                         .padding(.top, 2)
 
-                        Button("返回主菜单") {
+                        Button("退朝 · 主菜单") {
                             game.backToMenu()
                         }
                         .buttonStyle(PaperButtonStyle())
@@ -232,7 +232,7 @@ struct GameOverView: View {
                         }
                         .buttonStyle(CrimsonButtonStyle())
 
-                        Button("返回主菜单") {
+                        Button("退朝 · 主菜单") {
                             game.backToMenu()
                         }
                         .buttonStyle(PaperButtonStyle())
