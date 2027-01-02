@@ -50,7 +50,8 @@ struct EventDialogView: View {
                         .frame(width: min(proxy.size.width - 28, 560))
                         .padding(.top, 128)
                         .padding(.bottom, 24)
-                        .frame(width: proxy.size.width, minHeight: proxy.size.height, alignment: .center)
+                        .frame(width: proxy.size.width, alignment: .center)
+                        .frame(minHeight: proxy.size.height, alignment: .center)
                     }
                     .frame(width: proxy.size.width, height: proxy.size.height)
                 }

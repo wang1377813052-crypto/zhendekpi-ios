@@ -57,7 +57,8 @@ struct RulesCardView: View {
                 .paperCard(padding: 26)
                 .frame(width: min(proxy.size.width - 32, 540))
                 .padding(.vertical, 24)
-                .frame(width: proxy.size.width, minHeight: proxy.size.height, alignment: .center)
+                .frame(width: proxy.size.width, alignment: .center)
+                .frame(minHeight: proxy.size.height, alignment: .center)
             }
             .frame(width: proxy.size.width, height: proxy.size.height)
         }

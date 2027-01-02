@@ -45,7 +45,8 @@ struct AssessmentView: View {
                     .paperCard(padding: 26)
                     .frame(width: min(proxy.size.width - 28, 560))
                     .padding(.vertical, 22)
-                    .frame(width: proxy.size.width, minHeight: proxy.size.height, alignment: .center)
+                    .frame(width: proxy.size.width, alignment: .center)
+                    .frame(minHeight: proxy.size.height, alignment: .center)
                 }
                 .frame(width: proxy.size.width, height: proxy.size.height)
             }
@@ -239,7 +240,8 @@ struct GameOverView: View {
                     .paperCard(padding: 26)
                     .frame(width: min(proxy.size.width - 28, 560))
                     .padding(.vertical, 22)
-                    .frame(width: proxy.size.width, minHeight: proxy.size.height, alignment: .center)
+                    .frame(width: proxy.size.width, alignment: .center)
+                    .frame(minHeight: proxy.size.height, alignment: .center)
                 }
                 .frame(width: proxy.size.width, height: proxy.size.height)
             }
