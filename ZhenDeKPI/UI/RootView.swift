@@ -16,7 +16,12 @@ struct RootView: View {
             #if DEBUG
             // 仅用于云端模拟器冒烟测试：带启动参数 -autostart / -autoevent 时自动进入游戏
             let args = ProcessInfo.processInfo.arguments
-            if game.phase == .menu && (args.contains("-autostart") || args.contains("-autotravel")) {
+            if game.phase == .menu
+                && (args.contains("-autostart")
+                    || args.contains("-autotravel")
+                    || args.contains("-autoharem")
+                    || args.contains("-autowar")
+                    || args.contains("-autohealth")) {
                 game.startNewGame()
                 game.dismissTutorial()
                 if args.contains("-autoevent") {
