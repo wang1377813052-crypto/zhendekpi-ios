@@ -37,11 +37,11 @@ struct RootView: View {
                     }
                 }
                 if args.contains("-autowalk") {
-                    // 从南门出生点向右下走，走到禁军统领铁柱身边应由「靠近触发」自动弹出奏折
+                    // 从南门出生点沿御道向东走，走到校场大将军身边应由「靠近触发」自动弹出奏折
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak game] in
-                        game?.input.moveVector = CGVector(dx: 0.72, dy: -0.72)
+                        game?.input.moveVector = CGVector(dx: 1.0, dy: 0.05)
                     }
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.6) { [weak game] in
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 3.2) { [weak game] in
                         game?.input.moveVector = .zero
                     }
                 }

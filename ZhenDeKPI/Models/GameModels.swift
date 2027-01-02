@@ -27,13 +27,24 @@ enum KPIStat: String, CaseIterable, Identifiable {
         }
     }
 
+    /// 国风手绘图标（East Asian UI Starter Kit）
+    var iconAsset: String {
+        switch self {
+        case .treasury: return "ui_icon_chest"
+        case .people: return "ui_icon_home"
+        case .prestige: return "ui_icon_star"
+        case .health: return "ui_icon_heart"
+        case .troops: return "ui_icon_battle"
+        }
+    }
+
     var tint: Color {
         switch self {
         case .treasury: return Color(red: 0.80, green: 0.58, blue: 0.16)
-        case .people: return Color(red: 0.24, green: 0.56, blue: 0.34)
+        case .people: return Color(red: 0.24, green: 0.55, blue: 0.40)
         case .prestige: return Color(red: 0.72, green: 0.24, blue: 0.18)
         case .health: return Color(red: 0.82, green: 0.36, blue: 0.42)
-        case .troops: return Color(red: 0.34, green: 0.45, blue: 0.62)
+        case .troops: return Color(red: 0.30, green: 0.42, blue: 0.64)
         }
     }
 
@@ -145,6 +156,15 @@ enum PanelKind: String, CaseIterable, Identifiable {
         case .harem: return "person.2.fill"
         case .war: return "shield.lefthalf.filled"
         case .health: return "cross.case.fill"
+        }
+    }
+
+    /// 国风手绘图标（East Asian UI Starter Kit）
+    var iconAsset: String {
+        switch self {
+        case .harem: return "ui_icon_bell"
+        case .war: return "ui_icon_battle"
+        case .health: return "ui_icon_jar"
         }
     }
 }

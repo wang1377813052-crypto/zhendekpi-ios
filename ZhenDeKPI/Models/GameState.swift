@@ -207,7 +207,7 @@ final class GameState: ObservableObject {
         guard phase == .playing, activePanel == nil, !showTutorial, activeEvent == nil else { return }
         guard WorldMapData.wilderness.contains(CGPoint(x: x, y: y)) else { return }
         travelMeters += distance
-        if travelMeters >= 55 {
+        if travelMeters >= 92 {
             travelMeters = 0
             var chance = 65
             #if DEBUG

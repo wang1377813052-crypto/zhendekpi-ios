@@ -70,11 +70,11 @@ struct GameScreen: View {
     private var topVignette: some View {
         VStack {
             LinearGradient(
-                colors: [Color.black.opacity(0.38), Color.clear],
+                colors: [Color.black.opacity(0.52), Color.black.opacity(0.18), Color.clear],
                 startPoint: .top,
                 endPoint: .bottom
             )
-            .frame(height: 170)
+            .frame(height: 190)
             Spacer()
         }
         .ignoresSafeArea()
@@ -94,35 +94,40 @@ struct GameScreen: View {
         .padding(.top, 6)
     }
 
+    private var inkChip: some View {
+        Capsule()
+            .fill(Palette.navyDark.opacity(0.88))
+            .overlay(Capsule().strokeBorder(Palette.gold.opacity(0.75), lineWidth: 1.2))
+            .shadow(color: Color.black.opacity(0.32), radius: 4, x: 0, y: 2)
+    }
+
     private var topBar: some View {
         HStack(spacing: 8) {
             HStack(spacing: 5) {
                 Image(systemName: "location.fill")
                     .font(.system(size: 10, weight: .bold))
-                    .foregroundColor(Palette.crimson)
+                    .foregroundColor(Palette.goldBright)
                 Text(game.locationName)
-                    .font(Fonts.song(14))
-                    .foregroundColor(Palette.ink)
+                    .font(Fonts.song(15))
+                    .foregroundColor(Palette.paperLight)
                     .lineLimit(1)
             }
-            .padding(.horizontal, 10)
+            .padding(.horizontal, 11)
             .padding(.vertical, 7)
-            .background(Capsule().fill(Palette.paper.opacity(0.96)))
-            .overlay(Capsule().strokeBorder(Palette.ink.opacity(0.15), lineWidth: 1))
+            .background(inkChip)
 
             HStack(spacing: 5) {
                 Text("第\(game.month)月")
-                    .font(Fonts.song(13))
-                    .foregroundColor(Palette.ink)
+                    .font(Fonts.song(14))
+                    .foregroundColor(Palette.goldBright)
                 Text("折\(game.day)/\(game.daysPerTerm)")
-                    .font(Fonts.sans(11, weight: .bold))
+                    .font(Fonts.sans(11))
                     .monospacedDigit()
-                    .foregroundColor(Palette.inkSoft)
+                    .foregroundColor(Palette.paperLight.opacity(0.88))
             }
-            .padding(.horizontal, 10)
+            .padding(.horizontal, 11)
             .padding(.vertical, 7)
-            .background(Capsule().fill(Palette.paper.opacity(0.96)))
-            .overlay(Capsule().strokeBorder(Palette.ink.opacity(0.15), lineWidth: 1))
+            .background(inkChip)
 
             Spacer(minLength: 0)
 
@@ -130,12 +135,18 @@ struct GameScreen: View {
                 showQuitConfirm = true
             } label: {
                 Text("退朝")
-                    .font(Fonts.sans(12, weight: .bold))
+                    .font(Fonts.song(14))
                     .foregroundColor(Palette.paperLight)
-                    .padding(.horizontal, 13)
+                    .padding(.horizontal, 14)
                     .padding(.vertical, 8)
-                    .background(Capsule().fill(Palette.ink.opacity(0.80)))
+                    .background(
+                        Capsule()
+                            .fill(LinearGradient(colors: [Palette.crimson, Palette.crimsonDark], startPoint: .top, endPoint: .bottom))
+                    )
+                    .overlay(Capsule().strokeBorder(Palette.goldBright.opacity(0.75), lineWidth: 1.2))
+                    .shadow(color: Color.black.opacity(0.32), radius: 4, x: 0, y: 2)
             }
+            .buttonStyle(.plain)
         }
     }
 
@@ -151,36 +162,34 @@ struct GameScreen: View {
         HStack(spacing: 8) {
             HStack(spacing: 6) {
                 Text("精力")
-                    .font(Fonts.sans(10, weight: .bold))
+                    .font(Fonts.sans(11))
                     .foregroundColor(Palette.ink)
-                GeometryReader { geo in
-                    ZStack(alignment: .leading) {
-                        Capsule()
-                            .fill(Palette.ink.opacity(0.15))
-                        Capsule()
-                            .fill(game.stamina >= 30 ? Palette.gold : Palette.crimson)
-                            .frame(width: max(6, geo.size.width * CGFloat(min(max(game.stamina, 0), 100)) / 100.0))
-                    }
-                }
-                .frame(width: 74, height: 6)
+                InkBar(value: game.stamina, tint: game.stamina >= 30 ? Palette.gold : Palette.crimson, height: 7)
+                    .frame(width: 68)
                 Text("\(game.stamina)")
-                    .font(Fonts.rounded(11))
+                    .font(Fonts.rounded(16))
                     .monospacedDigit()
                     .foregroundColor(Palette.ink)
                 if game.ailment != .healthy {
                     Text(game.ailment.title)
-                        .font(Fonts.sans(10, weight: .bold))
-                        .foregroundColor(Palette.crimson)
+                        .font(Fonts.sans(10))
+                        .foregroundColor(Palette.paperLight)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 3)
-                        .background(Capsule().fill(Palette.paper.opacity(0.95)))
-                        .overlay(Capsule().strokeBorder(Palette.crimson.opacity(0.4), lineWidth: 1))
+                        .background(Capsule().fill(Palette.crimson))
                 }
             }
             .padding(.horizontal, 10)
             .padding(.vertical, 5)
-            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Palette.paper.opacity(0.94)))
-            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Palette.ink.opacity(0.14), lineWidth: 1))
+            .background(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(Palette.paperLight.opacity(0.95))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .strokeBorder(Palette.gold.opacity(0.8), lineWidth: 1.2)
+                    )
+                    .shadow(color: Color.black.opacity(0.28), radius: 4, x: 0, y: 2)
+            )
 
             Spacer(minLength: 0)
 
@@ -194,22 +203,31 @@ struct GameScreen: View {
         Button {
             game.openPanel(kind)
         } label: {
-            VStack(spacing: 1) {
-                Image(systemName: kind.iconName)
-                    .font(.system(size: 13, weight: .bold))
+            VStack(spacing: 2) {
+                ZStack {
+                    Circle()
+                        .fill(
+                            LinearGradient(
+                                colors: [Palette.navy, Palette.navyDark],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                        )
+                    Circle()
+                        .strokeBorder(Palette.goldBright.opacity(0.9), lineWidth: 1.6)
+                    bundleImage(kind.iconAsset)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 27, height: 27)
+                }
+                .frame(width: 46, height: 46)
+                .shadow(color: Color.black.opacity(0.4), radius: 4, x: 0, y: 2)
+
                 Text(kind.title)
-                    .font(Fonts.sans(9, weight: .bold))
+                    .font(Fonts.sans(11))
+                    .foregroundColor(Palette.goldBright)
+                    .shadow(color: Color.black.opacity(0.9), radius: 2, x: 0, y: 1)
             }
-            .foregroundColor(Palette.paperLight)
-            .frame(width: 46, height: 40)
-            .background(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(Palette.crimson.opacity(0.94))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .strokeBorder(Palette.gold.opacity(0.65), lineWidth: 1)
-            )
         }
         .buttonStyle(.plain)
     }
@@ -220,13 +238,17 @@ struct GameScreen: View {
         VStack {
             if let toast = game.toast {
                 Text(toast)
-                    .font(Fonts.sans(13, weight: .semibold))
+                    .font(Fonts.song(14))
                     .foregroundColor(Palette.paperLight)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 10)
-                    .background(Capsule().fill(Palette.ink.opacity(0.90)))
-                    .padding(.top, 128)
+                    .background(
+                        Capsule()
+                            .fill(Palette.navyDark.opacity(0.93))
+                            .overlay(Capsule().strokeBorder(Palette.gold.opacity(0.8), lineWidth: 1.2))
+                    )
+                    .padding(.top, 138)
                     .padding(.horizontal, 24)
                     .transition(.opacity.combined(with: .move(edge: .top)))
             }
@@ -262,36 +284,27 @@ struct GameScreen: View {
 
     private func nearNPCCard(_ npc: NPCDefinition) -> some View {
         HStack(spacing: 10) {
-            bundleImage(npc.faceName)
-                .interpolation(.none)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 40, height: 40)
-                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .strokeBorder(Palette.crimson.opacity(0.6), lineWidth: 1.5)
-                )
+            FaceFrame(name: npc.faceName, size: 46)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(npc.name)
-                    .font(Fonts.song(15))
-                    .foregroundColor(Palette.ink)
+                    .font(Fonts.title(19))
+                    .foregroundColor(Palette.crimson)
                 Text("\(npc.title) · \(npc.locationName)")
-                    .font(Fonts.sans(10, weight: .medium))
+                    .font(Fonts.sans(11))
                     .foregroundColor(Palette.inkSoft)
             }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 9)
         .background(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(Palette.paper.opacity(0.96))
+            RoundedRectangle(cornerRadius: 15, style: .continuous)
+                .fill(Palette.paperLight.opacity(0.96))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .strokeBorder(Palette.ink.opacity(0.16), lineWidth: 1)
+                    RoundedRectangle(cornerRadius: 15, style: .continuous)
+                        .strokeBorder(Palette.gold.opacity(0.85), lineWidth: 1.5)
                 )
-                .shadow(color: Color.black.opacity(0.2), radius: 8, x: 0, y: 4)
+                .shadow(color: Color.black.opacity(0.3), radius: 8, x: 0, y: 4)
         )
     }
 
@@ -313,7 +326,7 @@ struct GameScreen: View {
         }
         if game.showTutorial {
             ZStack {
-                Color.black.opacity(0.45)
+                Color.black.opacity(0.55)
                     .ignoresSafeArea()
                 RulesCardView {
                     game.dismissTutorial()
@@ -331,40 +344,33 @@ struct StatBadgeView: View {
     let value: Int
 
     var body: some View {
-        VStack(spacing: 3) {
+        VStack(spacing: 2) {
             HStack(spacing: 3) {
-                Image(systemName: stat.iconName)
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundColor(stat.tint)
+                bundleImage(stat.iconAsset)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 17, height: 17)
                 Text("\(value)")
-                    .font(Fonts.rounded(14))
+                    .font(Fonts.rounded(17))
                     .monospacedDigit()
                     .foregroundColor(Palette.ink)
             }
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    Capsule()
-                        .fill(Palette.ink.opacity(0.14))
-                    Capsule()
-                        .fill(stat.tint)
-                        .frame(width: max(4, geo.size.width * CGFloat(min(max(value, 0), 100)) / 100.0))
-                }
-            }
-            .frame(height: 5)
+            InkBar(value: value, tint: stat.tint, height: 5)
             Text(stat.title)
-                .font(Fonts.sans(10, weight: .semibold))
+                .font(Fonts.sans(10.5))
                 .foregroundColor(Palette.inkSoft)
         }
         .padding(.horizontal, 4)
         .padding(.vertical, 5)
         .frame(maxWidth: .infinity)
         .background(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Palette.paper.opacity(0.96))
+            RoundedRectangle(cornerRadius: 11, style: .continuous)
+                .fill(Palette.paperLight.opacity(0.95))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .strokeBorder(Palette.ink.opacity(0.14), lineWidth: 1)
+                    RoundedRectangle(cornerRadius: 11, style: .continuous)
+                        .strokeBorder(Palette.gold.opacity(0.75), lineWidth: 1)
                 )
+                .shadow(color: Color.black.opacity(0.25), radius: 3, x: 0, y: 2)
         )
     }
 }

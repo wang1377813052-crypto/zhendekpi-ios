@@ -26,13 +26,13 @@ final class CharacterSprite: SKSpriteNode {
             table[dir.rawValue] = arr
         }
         let firstTexture = table[Facing.down.rawValue]?[0]
-        super.init(texture: firstTexture, color: .clear, size: CGSize(width: 16, height: 16))
+        super.init(texture: firstTexture, color: .clear, size: CGSize(width: 32, height: 32))
         frames = table
         anchorPoint = CGPoint(x: 0.5, y: 0)
 
         let shadow = SKSpriteNode(texture: GameScene.nearestTexture("shadow"))
-        shadow.size = CGSize(width: 12, height: 7)
-        shadow.position = CGPoint(x: 0, y: 1.5)
+        shadow.size = CGSize(width: 22, height: 10)
+        shadow.position = CGPoint(x: 0, y: 2)
         shadow.zPosition = -1
         addChild(shadow)
     }
@@ -88,21 +88,21 @@ final class NPCNode: SKNode {
     init(npcId: String, bubbleText: String = "奏") {
         self.npcId = npcId
 
-        let shape = SKShapeNode(rectOf: CGSize(width: 18, height: 15), cornerRadius: 5)
-        shape.fillColor = UIColor(red: 0.97, green: 0.93, blue: 0.82, alpha: 0.96)
-        shape.strokeColor = UIColor(red: 0.70, green: 0.23, blue: 0.17, alpha: 1)
-        shape.lineWidth = 1
+        let shape = SKShapeNode(rectOf: CGSize(width: 25, height: 21), cornerRadius: 7)
+        shape.fillColor = UIColor(red: 0.99, green: 0.96, blue: 0.89, alpha: 0.97)
+        shape.strokeColor = UIColor(red: 0.81, green: 0.63, blue: 0.30, alpha: 1)
+        shape.lineWidth = 1.6
 
-        let label = SKLabelNode(fontNamed: "PingFangSC-Semibold")
+        let label = SKLabelNode(fontNamed: "MaShanZheng-Regular")
         label.text = bubbleText
-        label.fontSize = 9
-        label.fontColor = UIColor(red: 0.70, green: 0.23, blue: 0.17, alpha: 1)
+        label.fontSize = 14
+        label.fontColor = UIColor(red: 0.62, green: 0.14, blue: 0.11, alpha: 1)
         label.verticalAlignmentMode = .center
         label.horizontalAlignmentMode = .center
         shape.addChild(label)
 
         let holder = SKNode()
-        holder.position = CGPoint(x: 0, y: 21)
+        holder.position = CGPoint(x: 0, y: 40)
         holder.zPosition = 60
         holder.addChild(shape)
         holder.run(SKAction.repeatForever(SKAction.sequence([
@@ -140,8 +140,8 @@ final class GameScene: SKScene {
     private var inputEnabled = false
     private var lastUpdateTime: TimeInterval = 0
 
-    private let playerSpeed: CGFloat = 62
-    private let triggerRadius: CGFloat = 16
+    private let playerSpeed: CGFloat = 104
+    private let triggerRadius: CGFloat = 30
 
     static func nearestTexture(_ name: String) -> SKTexture {
         let t = SKTexture(imageNamed: name)
@@ -154,7 +154,7 @@ final class GameScene: SKScene {
         super.init(size: CGSize(width: 390, height: 844))
         self.anchorPoint = .zero
         self.scaleMode = .resizeFill
-        self.backgroundColor = UIColor(red: 0.40, green: 0.56, blue: 0.33, alpha: 1)
+        self.backgroundColor = UIColor(red: 0.33, green: 0.48, blue: 0.34, alpha: 1)
         buildWorld()
     }
 
@@ -222,8 +222,8 @@ final class GameScene: SKScene {
 
     private func updateCameraScale() {
         guard size.width > 0, size.height > 0 else { return }
-        // 让画面在 iPhone 上约显示 10 格宽、iPad 上约显示 20 格宽
-        let s = max(1.9, min(size.width / 165.0, size.height / 255.0))
+        // 32px 国风像素：iPhone 上约显示 8 格宽，人物约占屏高 1/16，描金匾额与人物都看得清
+        let s = max(1.6, min(size.width / 250.0, size.height / 380.0))
         pixelScale = s
         cameraNode.setScale(1.0 / s)
     }
@@ -339,8 +339,8 @@ final class GameScene: SKScene {
 
     private func moveHero(_ hero: CharacterSprite, dx: CGFloat, dy: CGFloat) {
         var p = hero.position
-        let halfW: CGFloat = 4.5
-        let halfH: CGFloat = 3.0
+        let halfW: CGFloat = 8.0
+        let halfH: CGFloat = 5.5
         if dx != 0 {
             let candidateX = min(max(p.x + dx, WorldMapData.walkableMin.x), WorldMapData.walkableMax.x)
             if !isBlocked(x: candidateX, y: p.y, halfW: halfW, halfH: halfH) {
@@ -362,7 +362,7 @@ final class GameScene: SKScene {
             return true
         }
         for (_, npc) in npcNodes {
-            let npcFoot = CGRect(x: npc.position.x - 6, y: npc.position.y - 3, width: 12, height: 6)
+            let npcFoot = CGRect(x: npc.position.x - 11, y: npc.position.y - 5.5, width: 22, height: 11)
             if npcFoot.intersects(foot) {
                 return true
             }

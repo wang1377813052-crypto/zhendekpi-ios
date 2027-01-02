@@ -1,45 +1,48 @@
 import SwiftUI
 
-/// 太医院面板：龙体状态、诊治、静养、进补。
+/// 太医院面板：药谷插画底 + 龙体状态、诊治、静养、进补。
 struct HealthView: View {
     @ObservedObject var game: GameState
 
     var body: some View {
         ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    PanelHeader(
-                        sealText: "医",
-                        title: "太医院 · 请脉",
-                        subtitle: "龙体 · 精力 · 病症",
-                        onClose: { game.closePanel() }
-                    )
+            VStack(alignment: .leading, spacing: 14) {
+                PanelHeader(
+                    sealText: "医",
+                    title: "太医院 · 请脉",
+                    subtitle: "龙体 · 精力 · 病症",
+                    onClose: { game.closePanel() }
+                )
 
-                    statusCard
-                    actionCard
-                    tipsCard
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 16)
+                statusCard
+                actionCard
+                tipsCard
             }
-            .background(panelBackground)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 16)
+        }
+        .background(panelBackground)
     }
 
     // MARK: - 底材
 
     private var panelBackground: some View {
-        bundleImage("ui_paper")
-            .resizable()
-            .scaledToFill()
-            .ignoresSafeArea()
+        IllustrationBg(name: "bg_health", dim: 0.34)
     }
 
     private var cardBG: some View {
         RoundedRectangle(cornerRadius: 14, style: .continuous)
-            .fill(Palette.paperLight.opacity(0.92))
+            .fill(Palette.paperLight.opacity(0.95))
             .overlay(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .strokeBorder(Palette.ink.opacity(0.14), lineWidth: 1)
+                    .strokeBorder(Palette.gold.opacity(0.8), lineWidth: 1.5)
             )
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .strokeBorder(Palette.ink.opacity(0.10), lineWidth: 1)
+                    .padding(4)
+            )
+            .shadow(color: Color.black.opacity(0.28), radius: 8, x: 0, y: 4)
     }
 
     // MARK: - 状态
@@ -47,32 +50,23 @@ struct HealthView: View {
     private var statusCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 12) {
-                bundleImage("face_taiyi")
-                    .interpolation(.none)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 52, height: 52)
-                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .strokeBorder(Palette.crimson.opacity(0.6), lineWidth: 1.5)
-                    )
+                FaceFrame(name: "face_taiyi", size: 54)
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
                         Text("太医令")
-                            .font(Fonts.song(14))
+                            .font(Fonts.title(19))
                             .foregroundColor(Palette.crimson)
                         Text(game.ailment.title)
-                            .font(Fonts.sans(11, weight: .bold))
+                            .font(Fonts.sans(11))
                             .foregroundColor(Palette.paperLight)
                             .padding(.horizontal, 7)
                             .padding(.vertical, 3)
                             .background(
-                                Capsule().fill(game.ailment == .healthy ? Palette.jade : Palette.crimson)
+                                Capsule().fill(game.ailment == .healthy ? Palette.jadeDark : Palette.crimsonDark)
                             )
                     }
                     Text(game.ailment.detail)
-                        .font(Fonts.body(13))
+                        .font(Fonts.body(14.5))
                         .foregroundColor(Palette.ink)
                         .lineSpacing(3)
                         .fixedSize(horizontal: false, vertical: true)
@@ -91,23 +85,15 @@ struct HealthView: View {
     private func gaugeRow(_ name: String, value: Int, tint: Color) -> some View {
         HStack(spacing: 8) {
             Text(name)
-                .font(Fonts.sans(11, weight: .semibold))
+                .font(Fonts.sans(12))
                 .foregroundColor(Palette.inkSoft)
-                .frame(width: 30, alignment: .leading)
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Palette.ink.opacity(0.12))
-                    Capsule()
-                        .fill(tint)
-                        .frame(width: max(4, geo.size.width * CGFloat(min(max(value, 0), 100)) / 100.0))
-                }
-            }
-            .frame(height: 7)
+                .frame(width: 32, alignment: .leading)
+            InkBar(value: value, tint: tint, height: 8)
             Text("\(value)")
-                .font(Fonts.rounded(12))
+                .font(Fonts.rounded(15))
                 .monospacedDigit()
                 .foregroundColor(Palette.ink)
-                .frame(width: 30, alignment: .trailing)
+                .frame(width: 32, alignment: .trailing)
         }
     }
 
@@ -131,9 +117,9 @@ struct HealthView: View {
 
     private var tipsCard: some View {
         HStack(alignment: .top, spacing: 9) {
-            SealTag(text: "嘱", size: 24)
+            SealTag(text: "嘱", size: 26)
             Text("批折、侍寝、征战、巡游都会消耗精力；精力见底会积劳成乏，奏折效果打七折。每月休整可回复精力，风寒需诊治或静养痊愈。")
-                .font(Fonts.body(13))
+                .font(Fonts.body(14.5))
                 .foregroundColor(Palette.ink)
                 .lineSpacing(4)
                 .fixedSize(horizontal: false, vertical: true)

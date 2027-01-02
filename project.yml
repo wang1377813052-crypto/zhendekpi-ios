@@ -20,9 +20,13 @@ targets:
       path: ZhenDeKPI/Info.plist
       properties:
         CFBundleDisplayName: 朕的KPI
-        CFBundleShortVersionString: "2.0"
-        CFBundleVersion: "2"
+        CFBundleShortVersionString: "3.0"
+        CFBundleVersion: "3"
         UILaunchScreen: {}
+        UIAppFonts:
+          - MaShanZheng-Regular.ttf
+          - ZCOOLXiaoWei-Regular.ttf
+          - LongCang-Regular.ttf
         UIRequiresFullScreen: false
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait

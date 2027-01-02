@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 主菜单 / 开始页
+/// 主菜单 / 开始页：仙侠天宫插画 + 毛笔题字 + 汉服人物列阵
 struct StartView: View {
     @ObservedObject var game: GameState
     @State private var showRules = false
@@ -10,52 +10,44 @@ struct StartView: View {
             background
 
             VStack(spacing: 0) {
-                Spacer(minLength: 24)
+                Spacer(minLength: 18)
                 titleBlock
-                Spacer(minLength: 10)
-                collage
-                Spacer(minLength: 10)
+                Spacer(minLength: 8)
+                showcase
+                Spacer(minLength: 8)
                 featureRow
-                Spacer(minLength: 14)
+                Spacer(minLength: 12)
 
                 VStack(spacing: 12) {
                     Button {
                         game.startNewGame()
                     } label: {
-                        HStack(spacing: 8) {
-                            Image(systemName: "crown.fill")
-                            Text("开始理政")
-                        }
+                        Text("开启早朝")
                     }
                     .buttonStyle(CrimsonButtonStyle())
 
                     Button {
                         showRules = true
                     } label: {
-                        Text("玩法说明")
+                        Text("新帝上岗指南")
                     }
                     .buttonStyle(PaperButtonStyle())
                 }
                 .frame(maxWidth: 380)
-                .padding(.horizontal, 28)
+                .padding(.horizontal, 30)
 
-                Text("v2.0 · 六大人 · 十八奏折 · 十四奇遇 · 征战 / 后宫 / 健康 · 素材 Ninja Adventure（CC0）")
-                    .font(Fonts.sans(10, weight: .medium))
-                    .foregroundColor(Palette.paperLight.opacity(0.95))
+                Text("v3.0 国风重制 · 开源古风像素素材 · OFL 书法字体 · 六部奏折 / 巡游奇遇 / 征战 / 后宫 / 龙体")
+                    .font(Fonts.sans(10))
+                    .foregroundColor(Palette.paperLight.opacity(0.82))
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 7)
-                    .background(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(Palette.ink.opacity(0.55))
-                    )
-                    .padding(.horizontal, 20)
-                    .padding(.top, 14)
+                    .padding(.horizontal, 26)
+                    .padding(.top, 12)
                     .padding(.bottom, 10)
             }
+            .frame(maxWidth: 560)
 
             if showRules {
-                Color.black.opacity(0.45)
+                Color.black.opacity(0.55)
                     .ignoresSafeArea()
                 RulesCardView(buttonTitle: "朕记下了") {
                     showRules = false
@@ -70,58 +62,89 @@ struct StartView: View {
 
     private var background: some View {
         ZStack {
-            bundleImage("ui_title_bg")
+            bundleImage("bg_title")
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea()
+            LinearGradient(
+                colors: [
+                    Color.black.opacity(0.42),
+                    Color.black.opacity(0.06),
+                    Color.black.opacity(0.10),
+                    Color.black.opacity(0.72)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .ignoresSafeArea()
         }
     }
 
     // MARK: - 标题
 
     private var titleBlock: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 8) {
+            Text("大内密档 · 帝王绩效实录")
+                .font(Fonts.brush(20))
+                .foregroundColor(Palette.goldBright.opacity(0.95))
+                .shadow(color: Color.black.opacity(0.7), radius: 2, x: 0, y: 1)
+
             ZStack(alignment: .topTrailing) {
                 (Text("朕的")
-                    .font(Fonts.title(54))
-                    .foregroundColor(Palette.ink) +
+                    .font(Fonts.title(72))
+                    .foregroundColor(Palette.paperLight) +
                 Text("KPI")
-                    .font(.system(size: 58, weight: .black, design: .rounded))
-                    .foregroundColor(Palette.crimson))
+                    .font(Fonts.title(76))
+                    .foregroundColor(Palette.goldBright))
+                    .shadow(color: Color.black.opacity(0.75), radius: 6, x: 0, y: 4)
+                    .shadow(color: Palette.crimsonDark.opacity(0.7), radius: 14, x: 0, y: 2)
 
-                Text("朕")
-                    .font(Fonts.song(17))
-                    .foregroundColor(Palette.paperLight)
-                    .frame(width: 34, height: 34)
-                    .background(
-                        RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .fill(Palette.crimson)
-                    )
+                SealTag(text: "御", size: 34)
                     .rotationEffect(.degrees(8))
-                    .offset(x: 46, y: -18)
+                    .offset(x: 40, y: -10)
             }
 
-            Text("江山要治 · 绩效也要看")
-                .font(Fonts.song(17))
-                .foregroundColor(Palette.inkSoft)
-                .tracking(2)
+            HStack(spacing: 8) {
+                bundleImage("ui_divider_cloud")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 70, height: 18)
+                Text("江山要治 · 绩效也要看")
+                    .font(Fonts.song(17))
+                    .foregroundColor(Palette.paperLight)
+                    .tracking(2)
+                    .shadow(color: Color.black.opacity(0.75), radius: 2, x: 0, y: 1)
+                bundleImage("ui_divider_cloud")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 70, height: 18)
+                    .rotationEffect(.degrees(180))
+            }
         }
     }
 
-    // MARK: - 像素场景拼贴
+    // MARK: - 汉服人物列阵
 
-    private var collage: some View {
-        HStack(alignment: .bottom, spacing: -4) {
-            PixelImage(name: "blossom_pink", height: 86)
-            PixelImage(name: "player_down_0", height: 62)
-                .padding(.bottom, 4)
-            PixelImage(name: "struct_hall", height: 150)
-            PixelImage(name: "prop_torii", height: 52)
-                .padding(.bottom, 2)
-            PixelImage(name: "blossom_white", height: 86)
+    private var showcase: some View {
+        VStack(spacing: 0) {
+            HStack(alignment: .bottom, spacing: 4) {
+                PixelImage(name: "taifu_down_0", height: 78)
+                PixelImage(name: "wujiang_down_0", height: 78)
+                PixelImage(name: "player_down_0", height: 104)
+                    .shadow(color: Palette.goldBright.opacity(0.55), radius: 10, x: 0, y: 0)
+                PixelImage(name: "gufei_down_0", height: 78)
+                PixelImage(name: "gongzhu_down_0", height: 78)
+            }
+            .padding(.bottom, 2)
+            LinearGradient(
+                colors: [Palette.goldBright.opacity(0.0), Palette.goldBright.opacity(0.55), Palette.goldBright.opacity(0.0)],
+                startPoint: .leading,
+                endPoint: .trailing
+            )
+            .frame(width: 300, height: 2)
+            .padding(.top, 2)
         }
-        .padding(.vertical, 6)
-        .padding(.horizontal, 12)
+        .padding(.vertical, 4)
     }
 
     // MARK: - 玩法特色
@@ -130,31 +153,31 @@ struct StartView: View {
         HStack(spacing: 6) {
             featureChip(icon: "figure.walk", text: "巡游遇奇事")
             featureChip(icon: "shield.lefthalf.filled", text: "征战四方")
-            featureChip(icon: "person.2.fill", text: "后宫子嗣")
-            featureChip(icon: "chart.bar.fill", text: "月考 S~D")
+            featureChip(icon: "heart.fill", text: "后宫子嗣")
+            featureChip(icon: "star.fill", text: "月考 S~D")
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, 14)
     }
 
     private func featureChip(icon: String, text: String) -> some View {
         HStack(spacing: 5) {
             Image(systemName: icon)
                 .font(.system(size: 11, weight: .bold))
-                .foregroundColor(Palette.crimson)
+                .foregroundColor(Palette.goldBright)
             Text(text)
-                .font(Fonts.sans(12, weight: .semibold))
-                .foregroundColor(Palette.ink)
+                .font(Fonts.sans(12))
+                .foregroundColor(Palette.paperLight)
                 .lineLimit(1)
-                .minimumScaleFactor(0.8)
+                .minimumScaleFactor(0.75)
         }
-        .padding(.horizontal, 10)
+        .padding(.horizontal, 9)
         .padding(.vertical, 8)
         .background(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Palette.paperLight.opacity(0.85))
+                .fill(Palette.navyDark.opacity(0.66))
                 .overlay(
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .strokeBorder(Palette.ink.opacity(0.12), lineWidth: 1)
+                        .strokeBorder(Palette.gold.opacity(0.65), lineWidth: 1)
                 )
         )
     }
